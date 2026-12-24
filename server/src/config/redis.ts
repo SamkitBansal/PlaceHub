@@ -1,9 +1,12 @@
 import Redis from "ioredis";
+import { env } from "./env";
 
 const redis = new Redis(
-    process.env.REDIS_URL || "redis://localhost:6379",
+    env.redisUrl,
     {
-        maxRetriesPerRequest: null
+        maxRetriesPerRequest: 1,
+        connectTimeout: 5000,
+        retryStrategy: (attempt) => attempt <= 3 ? Math.min(attempt * 300, 1000) : null
     }
 );
 
