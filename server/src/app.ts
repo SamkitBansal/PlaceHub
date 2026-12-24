@@ -18,7 +18,7 @@ app.use(cookieParser());
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
-        message: "PlacementHub API is running"
+        message: "PlaceHub API is running"
     });
 });
 

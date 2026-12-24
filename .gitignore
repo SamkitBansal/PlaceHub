@@ -8,3 +8,5 @@ dist/
 coverage/
 .vscode/
 .DS_Store
+
+AGENTS.md
