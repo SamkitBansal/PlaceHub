@@ -19,7 +19,7 @@ const mockUsers = {
     async update() { throw new Error("Unexpected database call"); }
 };
 require.cache[require.resolve("../dist/config/db")] = {
-    exports: { __esModule: true, default: { user: mockUsers } }
+    exports: { __esModule: true, prisma: { user: mockUsers } }
 };
 const { issueSession, verifySession } = require("../dist/utils/session");
 const { createOAuthAttempt, matchesState } = require("../dist/utils/oauth");
@@ -102,7 +102,7 @@ test("logout rejects untrusted origin and clears session for frontend origin", a
 
 test("successful OAuth callback sets a one-day cookie and permits the protected profile (mocked Google and database)", async (t) => {
     const { oauthClient } = require("../dist/services/auth.service");
-    const prisma = require("../dist/config/db").default;
+    const prisma = require("../dist/config/db").prisma;
     const user = { id: "mock-user", name: "Test User", email: "test@example.com", avatar: null, googleId: "google-123" };
     const start = await fetch(base + "/api/auth/google", {redirect: "manual"});
     const google = new URL(start.headers.get("location"));

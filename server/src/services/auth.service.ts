@@ -1,6 +1,6 @@
 import { OAuth2Client } from "google-auth-library";
 import { Prisma } from "@prisma/client";
-import prisma from "../config/db";
+import { prisma } from "../config/db";
 import { env } from "../config/env";
 import { AppError } from "../middleware/error.middleware";
 import { issueSession } from "../utils/session";

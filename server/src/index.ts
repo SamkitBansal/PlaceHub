@@ -1,6 +1,6 @@
 import "./config/env";
 import app from "./app";
-import prisma from "./config/db";
+import { prisma } from "./config/db";
 import redis from "./config/redis";
 
 const PORT = process.env.PORT || 5000;

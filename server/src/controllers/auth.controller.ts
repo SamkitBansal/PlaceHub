@@ -3,7 +3,7 @@ import { CodeChallengeMethod } from "google-auth-library";
 import { oauthClient, signInGoogle } from "../services/auth.service";
 import { AppError, asyncHandler } from "../middleware/error.middleware";
 import type { AuthRequest } from "../middleware/auth.middleware";
-import prisma from "../config/db";
+import { prisma } from "../config/db";
 import { env } from "../config/env";
 import { cookieOptions, SESSION_COOKIE } from "../utils/session";
 import { createOAuthAttempt, matchesState } from "../utils/oauth";
@@ -59,9 +59,7 @@ export const me = asyncHandler(async (req, res) => {
     res.json({ success: true, user });
 });
 
-export function logout(req: Request, res: Response) {
-    // A browser cross-origin POST has an Origin header; reject untrusted origins.
-    if (req.get("origin") !== env.clientUrl) throw new AppError(403, "Untrusted request origin");
+export function logout(_req: Request, res: Response) {
     res.clearCookie(SESSION_COOKIE, cookieOptions);
     res.json({ success: true });
 }

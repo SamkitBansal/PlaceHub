@@ -1,9 +1,7 @@
 import axios from "axios";
 
-export const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
-    withCredentials: true
-});
+import { api } from "./api/client";
+
 export type User = { id: string; name: string; email: string; avatar: string | null };
 export async function getCurrentUser(): Promise<User | null> {
     try {
