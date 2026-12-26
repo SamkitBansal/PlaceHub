@@ -187,3 +187,157 @@ delete and logout. These are not live PostgreSQL or Google OAuth tests. Verify
 PostgreSQL, Redis and Google OAuth on your own machine.
 Existing rows created before StatusHistory was introduced may not contain
 historical entries; the system does not fabricate past transitions.
+
+## Phase 4 — Gmail integration
+
+Phase 4 adds a separate Gmail consent flow and a Gmail tab without changing the
+Phase 3 APIs or status schema. Google login still requests identity-only scopes.
+The existing `google-auth-library` and Node's built-in fetch/crypto avoid a new
+dependency. No real Gmail messages are sent to another provider or to AI.
+
+### Windows setup (existing working Phase 3 installation)
+
+1. Back up your local database and working files. Extract the Phase 4 ZIP into a
+   temporary directory and merge its PlaceHub contents into your existing project.
+   Preserve your local `server/.env` and `.git`. Do not reset the database.
+2. Open https://console.cloud.google.com/ and select your development project.
+   Enable **Gmail API** under APIs & Services > Library. In Google Auth Platform,
+   configure the OAuth consent screen; if the audience is External/Testing,
+   add your Google account under test users. Add
+   `https://www.googleapis.com/auth/gmail.readonly` to Data Access scopes.
+3. Under Clients, edit the existing Web application OAuth client and add the
+   exact authorized redirect URI `http://localhost:5000/api/gmail/callback`.
+   Keep the existing Google login callback too. If you use a different server
+   port, update both the URI in Google Cloud and your environment accordingly.
+   For better separation, you may use a separate OAuth web client (optionally
+   a separate Google Cloud project) for Gmail. Configure both optional
+   GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in that case.
+4. Generate an independent 32-byte encryption key in PowerShell:
+
+   ```powershell
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+   Append the following to the existing `server/.env` (replace the placeholder):
+
+   ```dotenv
+   GMAIL_REDIRECT_URI=http://localhost:5000/api/gmail/callback
+   GMAIL_TOKEN_KEY=YOUR_GENERATED_64_HEX_CHARACTERS
+   ```
+
+   Keep the key stable and private, separate from the JWT secret. Losing or
+   changing it makes stored tokens unreadable. The application can still use
+   Phase 3 without Gmail config. Never share the key, Google secret, tokens, or
+   real emails in logs, screenshots, source archives, or Git.
+5. From the root run `docker compose up -d`. From server:
+
+   ```powershell
+   npm ci
+   npx prisma migrate status
+   npx prisma migrate deploy
+   npx prisma generate
+   npm test
+   npm run dev
+   ```
+
+   Only apply migrations after checking status. The new
+   `20261227000000_gmail_integration` migration is additive (creates
+   GmailConnection and Email, two foreign keys, indexes); it does not alter or
+   drop any existing application data. The earlier Phase 3 migration had
+   destructive column drops; if it is unexpectedly pending, stop and review it
+   before running deploy. Never use migrate reset. If dependencies are already
+   installed, npm ci is optional, since Phase 4 did not change dependencies.
+6. In another terminal from root:
+
+   ```powershell
+   cd client
+   npm ci
+   npm run dev
+   ```
+
+   Open http://localhost:5173, log in, select **Gmail**, and click **Connect
+   Gmail**. Choose the same Google account as your PlaceHub login. Approve the
+   read-only scope. Click **Sync emails**, then **Continue sync** while batches
+   remain. Open an email to read its plain-text content.
+
+### Phase 4 API contract
+
+All routes require the existing HTTP-only session cookie. POST and DELETE
+also require the configured frontend Origin. Callback requires a signed
+10-minute attempt cookie with state, PKCE verifier and matching user subject.
+
+| Method | Path | Canonical controller/service/client name |
+|---|---|---|
+| POST | /api/gmail/connect | connectGmail |
+| GET | /api/gmail/callback | handleGmailCallback |
+| GET | /api/gmail/status | getGmailStatus |
+| POST | /api/gmail/sync | syncEmails |
+| GET | /api/gmail/emails?page=1 | getEmails |
+| DELETE | /api/gmail/disconnect | disconnectGmail |
+
+Additional service names: refreshAccessToken, fetchEmails, parseEmail,
+filterEmails. Backend files: config/google.ts, gmail.controller.ts,
+gmail.routes.ts, gmail.service.ts, email.service.ts, utils/encryption.ts.
+Client: api/gmail.ts, types/email.ts, GmailConnect.tsx, EmailList.tsx.
+Database models: GmailConnection (one per user), Email (unique userId +
+gmailMessageId). Email stores sender, subject, snippet, bounded plain-text
+body, receivedAt, gmailMessageId and gmailThreadId. Existing Application
+and StatusHistory remain unchanged.
+
+### Behavior and limits
+
+- Gmail OAuth requires the same verified Google subject as login, explicit
+  read-only authorization and an offline refresh token. Tokens never reach
+  the client. AES-256-GCM encrypts both access and refresh tokens with separate
+  random IVs and authenticated user/field context. Token refresh persists
+  encrypted replacement tokens; revoked/expired grants prompt reconnect.
+- Query recent 90-day recruitment candidates, 25 per request. Page tokens
+  and fixed query checkpoint let the user continue across pages. Completing
+  a scan resets the checkpoint so the next sync starts a fresh 90-day scan.
+  Deleted messages between list/get are skipped. Known messages are not
+  fetched again; a PostgreSQL unique index also prevents duplicates. Imported
+  messages and the next checkpoint are written in one transaction.
+- Manual sync runs in the API process (one per user per process) and fetches
+  details sequentially; slow provider responses may take time. No background
+  worker, multi-instance distributed lock, or push/incremental Gmail history
+  synchronization yet. These belong to Phase 6.
+- Keyword filtering may miss genuine recruitment emails or import unrelated
+  messages. Plain-text MIME content is capped at 20,000 characters, with
+  snippet fallback for HTML-only messages; attachments are not imported,
+  raw HTML is not rendered, and no links are opened automatically. No AI or
+  automatic application updates until Phase 5. Mail data is stored as local
+  PostgreSQL text; secure the database and backups (tokens are encrypted).
+- Disconnect explicitly revokes the Google grant first, then deletes the
+  local connection and imported messages via cascade. Gmail mailbox and
+  manual applications are not changed. If revocation fails transiently,
+  local data is retained and retry is offered. Google revocation may also
+  remove other grants associated with the same project/client; login may
+  need reauthorization later, but existing PlaceHub session is unaffected.
+- Google external apps in Testing that request Gmail generally receive
+  refresh tokens that expire after seven days. Reconnect when required.
+  gmail.readonly is a restricted scope; local testing with listed test users
+  is not equivalent to approval for public use. Before public deployment,
+  review Google OAuth verification, user data policy, privacy/data retention
+  requirements, and possible security assessment. See official references:
+  https://developers.google.com/identity/protocols/oauth2/web-server
+  https://developers.google.com/identity/protocols/oauth2
+  https://developers.google.com/workspace/gmail/api/auth/scopes
+  https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification
+
+### Verification
+
+Phase 4 backend tests: 24 total (16 existing, 8 new) against mocked Google
+and Prisma; frontend production build and lint pass. Prisma schema validation
+and schema-diff comparison pass. No real Gmail account, PostgreSQL migration
+execution, or real Google consent was exercised in this environment. The
+mock transaction does not establish actual PostgreSQL atomicity. Run locally:
+
+- Login and verify existing Phase 3 board still works.
+- Try cancelling Gmail consent and connecting with the wrong Google account.
+- Connect the correct account, sync, continue, then sync again to verify
+  deduplication. Inspect the Gmail tab and open a message.
+- Sign out and sign in with a second test account; it must not see the first
+  user's email data.
+- Revoke Google access externally and sync (reconnect should be required).
+- Disconnect with explicit confirmation and verify imported emails disappear
+  without changing your manual applications.

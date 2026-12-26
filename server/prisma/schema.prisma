@@ -31,6 +31,7 @@ model User {
   avatar   String?
 
   applications Application[]
+  gmailConnection GmailConnection?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -67,4 +68,37 @@ model StatusHistory {
   previousStatus ApplicationStatus?
   newStatus      ApplicationStatus
   changedAt      DateTime           @default(now())
+}
+
+model GmailConnection {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email String
+  accessToken String
+  refreshToken String
+  expiresAt DateTime
+  lastSyncedAt DateTime?
+  syncPageToken String?
+  syncQuery String?
+  needsReconnect Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  emails Email[]
+}
+
+model Email {
+  id String @id @default(uuid())
+  userId String
+  connection GmailConnection @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  gmailMessageId String
+  gmailThreadId String?
+  sender String
+  subject String
+  snippet String
+  body String
+  receivedAt DateTime
+  createdAt DateTime @default(now())
+
+  @@unique([userId, gmailMessageId])
+  @@index([userId, receivedAt, id])
 }

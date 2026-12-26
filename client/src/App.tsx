@@ -5,6 +5,8 @@ import { BriefcaseBusiness, LogOut, ShieldCheck } from "lucide-react";
 import { getCurrentUser, type User } from "./auth";
 import { api } from "./api/client";
 import { applicationQueryKey } from "./api/application";
+import { GmailConnect } from "./components/GmailConnect";
+import { gmailQueryKey } from "./api/gmail";
 import { ApplicationBoard } from "./components/ApplicationBoard";
 
 function Brand() { return <div className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-700 text-white"><BriefcaseBusiness size={18}/></span><span className="text-lg font-semibold tracking-tight text-slate-950">PlaceHub</span></div>; }
@@ -15,6 +17,8 @@ function Dashboard() {
     const q = useQuery({ queryKey: ["currentUser"], queryFn: getCurrentUser, retry: false });
     const client = useQueryClient();
     const user = q.data as User;
+    const location = useLocation();
+    const [tab, setTab] = useState<"applications" | "gmail">(() => new URLSearchParams(location.search).has("gmail") ? "gmail" : "applications");
     const [busy, setBusy] = useState(false);
     const [logoutError, setLogoutError] = useState("");
 
@@ -26,6 +30,8 @@ function Dashboard() {
             await api.post("/auth/logout");
             await client.cancelQueries({ queryKey: applicationQueryKey(user.id) });
             client.removeQueries({ queryKey: applicationQueryKey(user.id) });
+            await client.cancelQueries({ queryKey: gmailQueryKey(user.id) });
+            client.removeQueries({ queryKey: gmailQueryKey(user.id) });
             client.setQueryData(["currentUser"], null);
         } catch {
             setLogoutError("Sign-out failed. Please try again.");
@@ -55,7 +61,11 @@ function Dashboard() {
             </header>
             <div className="mx-auto max-w-[1600px] px-5 pb-12 sm:px-8">
                 {logoutError && <p role="alert" className="mt-4 text-sm text-red-700">{logoutError}</p>}
-                <ApplicationBoard key={user.id} userId={user.id}/>
+                <nav aria-label="Workspace" className="mt-6 flex gap-2 border-b border-slate-200">
+                    <button onClick={() => setTab("applications")} aria-current={tab === "applications" ? "page" : undefined} className={`border-b-2 px-4 py-3 text-sm font-semibold ${tab === "applications" ? "border-blue-700 text-blue-700" : "border-transparent text-slate-500"}`}>Applications</button>
+                    <button onClick={() => setTab("gmail")} aria-current={tab === "gmail" ? "page" : undefined} className={`border-b-2 px-4 py-3 text-sm font-semibold ${tab === "gmail" ? "border-blue-700 text-blue-700" : "border-transparent text-slate-500"}`}>Gmail</button>
+                </nav>
+                {tab === "applications" ? <ApplicationBoard key={user.id} userId={user.id}/> : <GmailConnect key={user.id} userId={user.id}/>}
             </div>
         </main>
     );
