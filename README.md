@@ -4,6 +4,14 @@ PlaceHub is a campus placement tracker that turns recruitment emails into a comp
 
 The board works with manual entries. Connecting Gmail and enabling local AI are optional.
 
+## Project Demonstration
+
+Watch the demonstration of PlaceHub using sample recruitment data.
+
+[![PlaceHub Demo](docs/images/demo-thumbnail.png)](https://drive.google.com/file/d/1CFYFGJIBjAh6JXnQ01Az3IFXUY3VGFWS/view?usp=sharing)
+
+Click the thumbnail to watch the demonstration video.
+
 ## How it works
 
 - **Applications** uses one card per company per user. Move cards between **Available**, **Assessment**, **Interview**, **Accepted** and **Rejected**. Skip stages or record additional rounds without creating another card. Each card shows its history, linked messages and recruitment dates.
