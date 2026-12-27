@@ -341,3 +341,167 @@ mock transaction does not establish actual PostgreSQL atomicity. Run locally:
 - Revoke Google access externally and sync (reconnect should be required).
 - Disconnect with explicit confirmation and verify imported emails disappear
   without changing your manual applications.
+
+## Phase 5 — Local AI extraction and application tracking
+
+Phase 5 processes previously synchronized recruitment emails and creates or
+updates applications, status history and recruitment events. Gmail sync remains
+a separate operation; periodic jobs and a worker are Phase 6. No API keys,
+cloud AI provider or new npm dependencies are required.
+
+### Windows setup (existing Phase 4 project)
+
+1. Stop the dev servers. Extract the Phase 5 archive to a temporary directory
+   and merge its PlaceHub contents into the existing project. Preserve
+   .git, server/.env, GMAIL_TOKEN_KEY and existing credentials/data.
+2. Install Ollama for Windows from https://ollama.com/download/windows if it
+   is not already installed. Enable local-only mode before processing private
+   emails: run `setx OLLAMA_NO_CLOUD 1`, completely quit Ollama from the system
+   tray and restart it. Alternatively set `"disable_ollama_cloud": true` in
+   ~/.ollama/server.json (merge with existing config). Keep Ollama bound to
+   127.0.0.1, never expose its API to the Internet.
+3. Open a new PowerShell terminal and download a local model:
+
+   ```powershell
+   ollama pull qwen2.5:7b
+   ollama list
+   Invoke-RestMethod http://127.0.0.1:11434/api/tags
+   ```
+
+   If Ollama is not running, start it from the Windows app or run
+   `ollama serve` in a separate terminal. If port 11434 is already in use
+   by Ollama, do not start a second instance. For lower memory requirements,
+   pull qwen2.5:3b instead and configure that exact model below.
+4. Append to the existing server/.env:
+
+   ```dotenv
+   AI_ENABLED=true
+   OLLAMA_MODEL=qwen2.5:7b
+   ```
+
+   Only qwen2.5:7b and qwen2.5:3b are allowed, using the fixed loopback
+   /api/chat endpoint with redirects disabled. The server sends email text
+   and receive timestamp, never OAuth tokens, user credentials, attachments,
+   or application database data. Disable Ollama cloud features as above;
+   do not substitute a cloud model or expose Ollama publicly.
+5. Start PostgreSQL and Redis from the project root, then server:
+
+   ```powershell
+   docker compose up -d
+   cd server
+   npx prisma migrate status
+   npx prisma migrate deploy
+   npx prisma generate
+   npm test
+   npm run dev
+   ```
+
+   Check migration status before deploy. If only
+   20261227010000_ai_extraction is pending, deploy it; it is additive.
+   If earlier migrations are unexpectedly pending, review them first.
+   Backup existing data and never run migrate reset. Existing Phase 4 emails
+   become PENDING, application chronology is backfilled lazily from its most
+   recent status history (or creation timestamp). npm ci is optional if
+   existing dependencies are installed.
+6. From another terminal at project root:
+
+   ```powershell
+   cd client
+   npm run dev
+   ```
+
+   Open http://localhost:5173 and log in. On Gmail, sync some emails (or use
+   already imported ones). Click **Analyze & apply** on one email or
+   **Process next 3 pending**. The latter processes oldest pending first.
+   Check status labels and expand the email to inspect model facts and
+   evidence. Check Applications, status history, and Upcoming recruitment
+   events. Review all AI results against the source email.
+
+### Phase 5 naming and API contract
+
+All routes use the existing cookie-authenticated session and POST requests
+require the trusted frontend Origin. Application and Gmail routes are unchanged.
+
+| Method | Route | Function |
+|---|---|---|
+| GET | /api/extraction/status | getAIStatus |
+| POST | /api/extraction/emails/:id/process | processEmail |
+| POST | /api/extraction/process | processEmails |
+| GET | /api/extraction/events | getEvents |
+
+Backend: config/ai.ts, ai.service.ts (extractEmail, sourceText),
+extraction.service.ts (processEmail, processEmails, applyExtraction,
+matchApplication, validateStatus, validateEvents, parseEventDate, getEvents),
+extraction.validator.ts (extractionSchema), extraction.controller.ts,
+extraction.routes.ts. Frontend: api/extraction.ts, EventList.tsx, utils/event.ts.
+Existing email and application modules are extended without renaming them.
+
+Schema: Event (applicationId, emailId, type, startsAt, dateOnly);
+EmailProcessingStatus (PENDING, PROCESSED, REVIEW_REQUIRED, IGNORED);
+EventType (ASSESSMENT, INTERVIEW, DEADLINE).
+Email.processingStatus/extraction/processingMessage/processedAt/applicationId,
+Application.lastStatusAt. Email and event FK relations retain ownership through
+Application or GmailConnection. Events are unique by application, type, instant and date-only flag.
+Existing manual application data is preserved. Deleting an application deletes
+its events; disconnecting Gmail removes imported email bodies/extractions but
+retains already-created applications and derived event dates (source email
+references become null). Deleting a linked application does not reprocess
+an email marked PROCESSED.
+
+### Design decisions and limitations
+
+- The local Ollama request uses a JSON schema generated by Zod, deterministic
+  temperature and a 120-second timeout, followed by strict Zod parsing.
+  Untrusted email content is isolated as data; the model cannot invoke tools,
+  URLs or database operations. Verbatim evidence and conservative status
+  keywords are checked again server-side. These checks reduce hallucinations
+  but cannot prove semantic accuracy or eliminate email prompt injection.
+  The application never sends emails or changes the Gmail mailbox.
+- A clear literal company + role + status is required. Case and whitespace
+  normalized exact matches only. One exact match updates; a new company
+  creates one application; an existing company with no exact role or multiple
+  exact matches is REVIEW_REQUIRED. Create/correct the intended application
+  manually and retry if needed. Different company spellings can still result
+  in duplicates; no fuzzy matching or multi-role inference.
+- No older email, backwards progression, or change from a terminal status
+  automatically overwrites the current status. A newer same-status message
+  advances lastStatusAt without creating duplicate history. Manual updates
+  retain their timestamp. New applications use receivedAt as an estimated
+  application date, explicitly noted in the application; edit it if necessary.
+- Explicit ISO dates/time with offsets and written English month/year dates
+  are supported; date-only values remain date-only. Date phrases must be
+  quoted verbatim and include event context. Relative dates, missing year,
+  ambiguous timezone abbreviations (including IST), cancelled or rescheduled
+  events and unsupported formats are skipped. Existing events are not
+  automatically rescheduled/cancelled. Verify dates; unsupported dates can be
+  recorded in application notes manually. Upcoming events are limited to 50.
+- Each email is processed once on success; review/ignored emails can be
+  retried. A serializable transaction writes the status, history, unique
+  events and email processing state together; conflicts retry without a
+  second model call. Processing is serialized per user per server process.
+  Batch requests handle up to three pending emails; completed messages persist
+  if a later model request fails. Invalid AI JSON or unavailable Ollama
+  leaves the email pending/retryable; no AI result is applied. Multiple API
+  instances, job queues and retry progress are Phase 6.
+- Gmail disconnect removes raw mail and extraction JSON. Existing applications
+  and events are retained intentionally; remove them separately if desired.
+  Protect database/backups. Phase 5 uses only local AI and is not a public
+  deployment compliance solution.
+
+Official Ollama references:
+https://docs.ollama.com/capabilities/structured-outputs
+https://docs.ollama.com/faq
+https://ollama.com/library/qwen2.5
+
+### Verification
+
+All 34 automated backend tests (24 previous + 10 Phase 5), frontend production
+build/lint, and Prisma schema validation passed in the development environment.
+The tests exercise the real Express routes and extraction rules using mocked
+Ollama and Prisma; they do not verify actual PostgreSQL transactions, local
+model quality, Google OAuth, or live browser interactions. No private mail
+was accessed. Verify locally with a known email for a distinct company and
+role, reprocess it, then test a later status, a duplicate, an old email, an
+ambiguous role, and an explicit event date. Manually edit the Kanban status
+and verify older email cannot reverse it. Verify data isolation on a second
+account. Stop Ollama briefly to verify retryable errors.

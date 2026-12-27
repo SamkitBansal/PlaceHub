@@ -19,6 +19,7 @@ export const createApplication = async (
       userId,
       status,
       source: "MANUAL",
+      lastStatusAt: new Date(),
       history: {
         create: {
           newStatus: status,
@@ -49,6 +50,7 @@ export const getApplicationById = async (
       userId,
     },
     include: {
+      events: { orderBy: { startsAt: "asc" } },
       history: {
         orderBy: {
           changedAt: "desc",
@@ -95,7 +97,7 @@ export const updateStatus = async (
         userId,
         status: application.status,
       },
-      data: { status },
+      data: { status, lastStatusAt: new Date() },
     });
 
     if (result.count === 0) {

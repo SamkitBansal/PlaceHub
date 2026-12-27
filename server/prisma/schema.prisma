@@ -56,6 +56,9 @@ model Application {
   updatedAt DateTime @updatedAt
 
   history StatusHistory[]
+  events Event[]
+  emails Email[]
+  lastStatusAt DateTime?
 
   @@index([userId, status])
 }
@@ -99,6 +102,43 @@ model Email {
   receivedAt DateTime
   createdAt DateTime @default(now())
 
+  processingStatus EmailProcessingStatus @default(PENDING)
+  extraction Json?
+  processingMessage String?
+  processedAt DateTime?
+  applicationId String?
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  events Event[]
+
+  @@index([userId, processingStatus, receivedAt])
   @@unique([userId, gmailMessageId])
   @@index([userId, receivedAt, id])
+}
+
+enum EmailProcessingStatus {
+  PENDING
+  PROCESSED
+  REVIEW_REQUIRED
+  IGNORED
+}
+
+enum EventType {
+  ASSESSMENT
+  INTERVIEW
+  DEADLINE
+}
+
+model Event {
+  id String @id @default(uuid())
+  applicationId String
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  emailId String?
+  email Email? @relation(fields: [emailId], references: [id], onDelete: SetNull)
+  type EventType
+  startsAt DateTime
+  dateOnly Boolean
+  createdAt DateTime @default(now())
+
+  @@unique([applicationId, type, startsAt, dateOnly])
+  @@index([startsAt])
 }

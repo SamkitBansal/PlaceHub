@@ -5,6 +5,8 @@ import { BriefcaseBusiness, LogOut, ShieldCheck } from "lucide-react";
 import { getCurrentUser, type User } from "./auth";
 import { api } from "./api/client";
 import { applicationQueryKey } from "./api/application";
+import { EventList } from "./components/EventList";
+import { eventQueryKey } from "./api/extraction";
 import { GmailConnect } from "./components/GmailConnect";
 import { gmailQueryKey } from "./api/gmail";
 import { ApplicationBoard } from "./components/ApplicationBoard";
@@ -32,6 +34,8 @@ function Dashboard() {
             client.removeQueries({ queryKey: applicationQueryKey(user.id) });
             await client.cancelQueries({ queryKey: gmailQueryKey(user.id) });
             client.removeQueries({ queryKey: gmailQueryKey(user.id) });
+            await client.cancelQueries({queryKey:eventQueryKey(user.id)});
+            client.removeQueries({queryKey:eventQueryKey(user.id)});
             client.setQueryData(["currentUser"], null);
         } catch {
             setLogoutError("Sign-out failed. Please try again.");
@@ -65,7 +69,7 @@ function Dashboard() {
                     <button onClick={() => setTab("applications")} aria-current={tab === "applications" ? "page" : undefined} className={`border-b-2 px-4 py-3 text-sm font-semibold ${tab === "applications" ? "border-blue-700 text-blue-700" : "border-transparent text-slate-500"}`}>Applications</button>
                     <button onClick={() => setTab("gmail")} aria-current={tab === "gmail" ? "page" : undefined} className={`border-b-2 px-4 py-3 text-sm font-semibold ${tab === "gmail" ? "border-blue-700 text-blue-700" : "border-transparent text-slate-500"}`}>Gmail</button>
                 </nav>
-                {tab === "applications" ? <ApplicationBoard key={user.id} userId={user.id}/> : <GmailConnect key={user.id} userId={user.id}/>}
+                {tab === "applications" ? <><ApplicationBoard key={user.id} userId={user.id}/><EventList userId={user.id}/></> : <GmailConnect key={user.id} userId={user.id}/>}
             </div>
         </main>
     );

@@ -40,7 +40,9 @@ export type Application = {
     updatedAt: string;
 };
 
-export type ApplicationDetails = Application & { history: StatusHistory[] };
+export type ApplicationEvent = {id:string; type:"ASSESSMENT" | "INTERVIEW" | "DEADLINE"; startsAt:string; dateOnly:boolean};
+export type UpcomingEvent = ApplicationEvent & {application:{id:string; company:string; role:string}};
+export type ApplicationDetails = Application & { history: StatusHistory[]; events: ApplicationEvent[] };
 
 export type CreateApplicationInput = {
     company: string;

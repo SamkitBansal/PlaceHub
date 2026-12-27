@@ -3,9 +3,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
     applicationQueryKey, deleteApplication, getApplicationById, updateApplication, updateStatus,
 } from "../api/application";
+import { eventQueryKey } from "../api/extraction";
 import { getErrorMessage } from "../api/client";
 import { APPLICATION_STATUSES, STATUS_LABELS, type ApplicationStatus, type CreateApplicationInput } from "../types/application";
 import { ApplicationForm } from "./ApplicationForm";
+import { eventLabel,formatEventDate } from "../utils/event";
 import { Modal } from "./Modal";
 
 const dateFormatter = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "UTC" });
@@ -35,6 +37,7 @@ export function ApplicationDetails({ id, userId, onClose }: { id: string; userId
         onSuccess: () => {
             onClose();
             void queryClient.invalidateQueries({ queryKey });
+            void queryClient.invalidateQueries({queryKey:eventQueryKey(userId)});
         },
     });
     const busy = editMutation.isPending || statusMutation.isPending || deleteMutation.isPending;
@@ -83,6 +86,10 @@ export function ApplicationDetails({ id, userId, onClose }: { id: string; userId
                         {application.notes && <section><h3 className="text-sm font-semibold">Notes</h3>
                             <p className="mt-2 whitespace-pre-wrap break-words rounded-lg bg-slate-50 p-3 text-sm leading-6 text-slate-700">{application.notes}</p></section>}
                         <section className="border-t border-slate-200 pt-5">
+                            <h3 className="font-semibold">Recruitment events</h3>
+                            {(application.events||[]).length===0?<p className="mt-2 text-sm text-slate-500">No extracted dates.</p>:<ul className="mt-2 space-y-2">{application.events.map(event=><li key={event.id} className="rounded-lg bg-slate-50 p-3 text-sm"><span className="font-medium">{eventLabel(event.type)}</span><p className="text-slate-600">{formatEventDate(event)}</p></li>)}</ul>}
+                        </section>
+                        <section className="border-t border-slate-200 pt-5">
                             <h3 className="font-semibold">Status history</h3>
                             {application.history.length === 0 ? <p className="mt-3 text-sm text-slate-500">No status history recorded yet.</p> : (
                                 <ol className="mt-4 space-y-4 border-l-2 border-slate-200 pl-4">
@@ -100,7 +107,7 @@ export function ApplicationDetails({ id, userId, onClose }: { id: string; userId
                         <div className="border-t border-slate-200 pt-4">
                             {confirmDelete ? (
                                 <div className="rounded-lg border border-red-200 bg-red-50 p-4">
-                                    <p className="text-sm text-red-900">Delete this application and its status history? This cannot be undone.</p>
+                                    <p className="text-sm text-red-900">Delete this application, its status history and events? This cannot be undone.</p>
                                     <div className="mt-3 flex justify-end gap-2">
                                         <button disabled={busy} onClick={() => setConfirmDelete(false)} className="rounded-lg border border-red-200 bg-white px-3 py-2 text-sm">Cancel</button>
                                         <button disabled={busy} onClick={() => deleteMutation.mutate()} className="rounded-lg bg-red-700 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">{deleteMutation.isPending ? "Deleting…" : "Delete application"}</button>

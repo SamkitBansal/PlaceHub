@@ -45,7 +45,7 @@ export async function getEmails(userId: string, page: number) {
     const pageSize = 20;
     const [emails, total] = await Promise.all([
         prisma.email.findMany({ where: { userId }, orderBy: [{ receivedAt: "desc" }, { id: "desc" }], skip: (page - 1) * pageSize, take: pageSize,
-            select: { id: true, gmailMessageId: true, sender: true, subject: true, snippet: true, body: true, receivedAt: true } }),
+            select: { id: true, gmailMessageId: true, sender: true, subject: true, snippet: true, body: true, receivedAt: true, processingStatus: true, extraction: true, processingMessage: true, processedAt: true, applicationId: true } }),
         prisma.email.count({ where: { userId } })
     ]);
     return { emails, page, pageSize, total };

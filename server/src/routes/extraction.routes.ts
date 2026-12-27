@@ -1,0 +1,10 @@
+import {Router} from "express";
+import {requireAuth,requireTrustedOrigin} from "../middleware/auth.middleware";
+import * as controller from "../controllers/extraction.controller";
+const router=Router();
+router.use(requireAuth);
+router.get("/status",controller.getAIStatus);
+router.post("/process",requireTrustedOrigin,controller.processEmails);
+router.post("/emails/:id/process",requireTrustedOrigin,controller.processEmail);
+router.get("/events",controller.getEvents);
+export default router;
