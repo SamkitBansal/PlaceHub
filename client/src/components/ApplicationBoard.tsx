@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus, GripVertical, MapPin } from "lucide-react";
+import { Plus, GripVertical, MapPin, Search, X } from "lucide-react";
 import { applicationQueryKey, createApplication, getApplications, updateStatus } from "../api/application";
+import { analyticsQueryKey } from "../api/analytics";
 import { getErrorMessage } from "../api/client";
 import { APPLICATION_STATUSES, STATUS_LABELS, type ApplicationStatus } from "../types/application";
 import { ApplicationForm } from "./ApplicationForm";
@@ -24,7 +25,7 @@ export function ApplicationBoard({ userId }: { userId: string }) {
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [draggedId, setDraggedId] = useState<string | null>(null);
     const [dropStatus, setDropStatus] = useState<ApplicationStatus | null>(null);
-    const refresh = () => queryClient.invalidateQueries({ queryKey });
+    const refresh = () => Promise.all([queryClient.invalidateQueries({ queryKey }), queryClient.invalidateQueries({ queryKey: analyticsQueryKey(userId) })]);
 
     const createMutation = useMutation({
         mutationFn: createApplication,
@@ -34,7 +35,18 @@ export function ApplicationBoard({ userId }: { userId: string }) {
         mutationFn: ({ id, status }: { id: string; status: ApplicationStatus }) => updateStatus(id, status),
         onSettled: refresh,
     });
-    const applications = query.data ?? [];
+    const [search, setSearch] = useState("");
+    const [source, setSource] = useState<"ALL" | "MANUAL" | "GMAIL">("ALL");
+    const [statusFilter, setStatusFilter] = useState<"ALL" | ApplicationStatus>("ALL");
+    const allApplications = query.data ?? [];
+    const keyword = search.trim().toLowerCase();
+    const applications = allApplications.filter(application =>
+        (source === "ALL" || application.source === source) &&
+        (statusFilter === "ALL" || application.status === statusFilter) &&
+        (!keyword || [application.company, application.role, application.location || ""].some(value => value.toLowerCase().includes(keyword)))
+    );
+    const hasFilters = Boolean(keyword) || source !== "ALL" || statusFilter !== "ALL";
+    function clearFilters() { setSearch(""); setSource("ALL"); setStatusFilter("ALL"); }
 
     function moveApplication(id: string, status: ApplicationStatus) {
         const application = applications.find(item => item.id === id);
@@ -69,6 +81,19 @@ export function ApplicationBoard({ userId }: { userId: string }) {
                 </div>
             ) : (
                 <>
+                    <div className="mt-5 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-3">
+                        <label className="flex min-w-[min(100%,240px)] flex-1 flex-col gap-1 text-xs font-medium text-slate-600">Search
+                            <span className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-600"><Search size={15} className="shrink-0 text-slate-400"/><input className="w-full min-w-0 bg-white text-sm outline-none" value={search} onChange={event => setSearch(event.target.value)} placeholder="Company, role or location"/></span>
+                        </label>
+                        <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">Source
+                            <select className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" value={source} onChange={event => setSource(event.target.value as typeof source)}><option value="ALL">All sources</option><option value="MANUAL">Manual</option><option value="GMAIL">Gmail</option></select>
+                        </label>
+                        <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">Current status
+                            <select className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" value={statusFilter} onChange={event => setStatusFilter(event.target.value as typeof statusFilter)}><option value="ALL">All statuses</option>{APPLICATION_STATUSES.map(status => <option key={status} value={status}>{STATUS_LABELS[status]}</option>)}</select>
+                        </label>
+                        {hasFilters && <button onClick={clearFilters} className="flex items-center gap-1 rounded-lg px-2 py-2 text-sm font-medium text-blue-700"><X size={15}/>Clear</button>}
+                    </div>
+                    {hasFilters && <p className="mt-3 text-xs text-slate-500">Showing {applications.length} of {allApplications.length} applications.{applications.length === 0 ? " Nothing matches your filters." : ""}</p>}
                     <p className="mt-6 text-xs text-slate-500">Drag cards between stages or use the status menu on a card.</p>
                     <div className="mt-3 overflow-x-auto rounded-xl pb-5" aria-label="Application Kanban board">
                         <div className="flex w-max min-w-full items-stretch gap-3">

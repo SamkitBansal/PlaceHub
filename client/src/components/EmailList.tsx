@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, ChevronLeft, ChevronRight, Mail } from "lucide-react";
 import { getEmails, gmailQueryKey } from "../api/gmail";
+import { analyticsQueryKey } from "../api/analytics";
 import { getErrorMessage } from "../api/client";
 import { getAIStatus,processEmail,processEmails,eventQueryKey } from "../api/extraction";
 import { applicationQueryKey } from "../api/application";
@@ -23,7 +24,7 @@ export function EmailList({ userId }: { userId: string }) {
             else {const result=await processEmails();setMessage(`Processed ${result.results.length} email(s). ${result.remaining} pending. Open flagged emails for review.`);}
         }catch(e){setError(getErrorMessage(e));}
         finally{
-            await Promise.all([client.invalidateQueries({queryKey:gmailQueryKey(userId)}),client.invalidateQueries({queryKey:applicationQueryKey(userId)}),client.invalidateQueries({queryKey:eventQueryKey(userId)})]);
+            await Promise.all([client.invalidateQueries({queryKey:gmailQueryKey(userId)}),client.invalidateQueries({queryKey:applicationQueryKey(userId)}),client.invalidateQueries({queryKey:eventQueryKey(userId)}),client.invalidateQueries({queryKey:analyticsQueryKey(userId)})]);
             setProcessing(null);
         }
     }

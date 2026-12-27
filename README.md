@@ -505,3 +505,146 @@ role, reprocess it, then test a later status, a duplicate, an old email, an
 ambiguous role, and an explicit event date. Manually edit the Kanban status
 and verify older email cannot reverse it. Verify data isolation on a second
 account. Stop Ollama briefly to verify retryable errors.
+
+## Phase 7: Dashboard and analytics (Phase 6 postponed)
+
+Phase 7 builds directly on Phase 5. The **Overview** tab is the default page
+after signing in. The existing Applications and Gmail tabs remain available,
+and Gmail authorization still returns to the Gmail tab. Sync and AI processing
+are manual; no BullMQ, worker, scheduled tasks or automatic retries have been
+added.
+
+### Upgrade your existing Phase 5 project (Windows / PowerShell)
+
+1. Stop the frontend and backend (Ctrl+C), and commit/backup your current
+   source and database. Extract the source-only Phase 7 archive into a
+   separate folder. Merge the changed files listed below into your existing
+   PlaceHub directory. Keep your existing server/.env, any client/.env, and
+   local AI prompt changes (server/src/services/ai.service.ts is unchanged
+   from the original Phase 5 archive). Do not overwrite customized files
+   without reviewing the differences.
+2. From your existing project root, start the services and backend:
+
+   ```powershell
+   docker compose up -d
+   cd server
+   npx prisma migrate status
+   npm run dev
+   ```
+
+   Phase 7 does not change the database schema. If Phase 5 migrations are
+   already applied, no new migration is needed. If dependencies are absent,
+   run `npm ci` and `npx prisma generate` inside server. If Phase 5 migrations
+   are still pending, review and deploy them according to the Phase 5
+   instructions above. Never reset the database. Keep the existing Docker
+   volumes, OAuth credentials, JWT secret and token encryption key.
+3. In another PowerShell terminal at the project root:
+
+   ```powershell
+   cd client
+   npm ci
+   npm run dev
+   ```
+
+   The updated client package-lock includes Recharts. Open
+   http://localhost:5173, sign in, and select Overview. No new configuration
+   variables, Google permissions, AI model or external API are needed for
+   analytics. Ollama is only needed when manually analyzing recruitment emails.
+
+### Analytics and dashboard behavior
+
+- Total applications, currently active applications, unique interview and
+  offer recipients, accepted applications and upcoming dates.
+- Current status donut displays all eight mutually exclusive statuses.
+- Recruitment funnel counts each application at most once per historical
+  milestone using both current status and StatusHistory previous/new values.
+  Acceptance implies an offer; no other skipped stages are inferred. Counts
+  need not decrease monotonically because applications can skip stages.
+  Interview/offer rate = unique recipients / tracked applications;
+  acceptance rate = unique accepted applications / offer recipients.
+  A missing denominator is returned as null and shown as a dash.
+- Filter by applied date (all time, last 7, 30 or 90 UTC calendar days, including
+  today) and source (all/manual/Gmail). These filters select a cohort of
+  applications, not history transition dates or event dates. All associated
+  recorded history is counted for that cohort.
+- Monthly trend shows the most recent 12 calendar months for All time (summary
+  still includes all recorded applications); 7/30-day views show daily bars,
+  and the 90-day view uses contiguous seven-day intervals with a partial final
+  bucket. Missing periods show zero. Manual and Gmail sources are separate.
+  An accessible chart-data table is available. Gmail-derived applied dates
+  may be estimated from the received time; edit these if needed.
+- Company grouping trims and collapses whitespace and ignores case (with
+  Unicode normalization); it does not fuzzy-match different names. Ten
+  companies with the most applications are listed.
+- Upcoming dates include assessment, interview and deadline events for
+  active applications only. Date-only events remain upcoming throughout
+  their UTC date; timed events are compared to the current instant. Six
+  upcoming dates and eight recent recorded status changes are shown, with
+  links to the existing application detail modal. Review AI-extracted dates
+  because Phase 5 cannot reliably detect reschedules or cancellations.
+- Applications tab search supports company, role and location; source and
+  current status can also be filtered. Clear filters to see the full board.
+  The original create/edit/delete, drag-and-drop and status menu remain.
+
+### Phase 7 API and naming
+
+| Method | Endpoint | Function |
+| --- | --- | --- |
+| GET | /api/analytics | getAnalytics |
+
+Example: `GET /api/analytics?range=30&source=GMAIL`. Default filters are
+`range=all&source=ALL`. A valid session cookie is required; user IDs are
+never accepted from the query string. Unknown or invalid filters return 400.
+The response includes summary, statusDistribution, sourceDistribution, funnel,
+trend, companyStats, upcoming, upcomingCount, activity, filters and generatedAt.
+
+The service queries existing Prisma Application, StatusHistory and Event
+records scoped to the authenticated user in a repeatable-read transaction.
+Only analytics fields are selected; no raw email bodies, OAuth tokens or model
+requests are used. For the expected personal portfolio workload, the application
+cohort is aggregated in memory; very large account histories may eventually
+require SQL aggregation and additional indexes. Dashboard queries refresh after
+manual application changes and AI processing, and user-scoped cached data is
+removed at sign-out.
+
+### Changed files from the original Phase 5 archive
+
+New:
+- server/src/services/analytics.service.ts
+- server/src/controllers/analytics.controller.ts
+- server/src/routes/analytics.routes.ts
+- server/src/validators/analytics.validator.ts
+- server/test/analytics.test.cjs
+- client/src/api/analytics.ts
+- client/src/types/analytics.ts
+- client/src/components/AnalyticsDashboard.tsx
+- client/src/components/AnalyticsCharts.tsx
+
+Updated:
+- server/src/app.ts (route registration)
+- client/src/App.tsx (Overview navigation and logout cache cleanup)
+- client/src/components/ApplicationBoard.tsx (filters and invalidation)
+- client/src/components/ApplicationDetails.tsx (invalidation)
+- client/src/components/EmailList.tsx (invalidation)
+- client/package.json and client/package-lock.json (Recharts)
+- README.md and AGENTS.MD (instructions and canonical naming)
+
+### Verification
+
+In server, run `npm test` (44 tests including the 10 new analytics tests).
+In client, run `npm run build` and `npm run lint`. These passed in the
+development environment. Prisma schema validation also passed. A headless
+Chromium smoke check with mocked endpoints covered charts, date/source filters,
+application details, a 390px mobile viewport, retry, board filters, Gmail tab
+and sign-out. The frontend production build reports a non-fatal bundle-size
+warning after adding the charts. Backend tests use mock Prisma
+and Google/Ollama responses rather than live services. The actual PostgreSQL
+snapshot transaction, Gmail authorization and local Ollama accuracy still
+need verification on your machine.
+
+Try creating an application, changing its status to Interview and Offer, then
+Rejected. The overview should still count its historical milestones while its
+current status is Rejected. Test changing source/date filters, clearing board
+filters, and opening details from an event or activity entry. Switch between
+two accounts to verify data isolation. No real Gmail or private data was
+accessed while developing Phase 7.

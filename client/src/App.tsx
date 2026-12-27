@@ -9,6 +9,8 @@ import { EventList } from "./components/EventList";
 import { eventQueryKey } from "./api/extraction";
 import { GmailConnect } from "./components/GmailConnect";
 import { gmailQueryKey } from "./api/gmail";
+import { AnalyticsDashboard } from "./components/AnalyticsDashboard";
+import { analyticsQueryKey } from "./api/analytics";
 import { ApplicationBoard } from "./components/ApplicationBoard";
 
 function Brand() { return <div className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-700 text-white"><BriefcaseBusiness size={18}/></span><span className="text-lg font-semibold tracking-tight text-slate-950">PlaceHub</span></div>; }
@@ -20,7 +22,7 @@ function Dashboard() {
     const client = useQueryClient();
     const user = q.data as User;
     const location = useLocation();
-    const [tab, setTab] = useState<"applications" | "gmail">(() => new URLSearchParams(location.search).has("gmail") ? "gmail" : "applications");
+    const [tab, setTab] = useState<"overview" | "applications" | "gmail">(() => new URLSearchParams(location.search).has("gmail") ? "gmail" : "overview");
     const [busy, setBusy] = useState(false);
     const [logoutError, setLogoutError] = useState("");
 
@@ -36,6 +38,8 @@ function Dashboard() {
             client.removeQueries({ queryKey: gmailQueryKey(user.id) });
             await client.cancelQueries({queryKey:eventQueryKey(user.id)});
             client.removeQueries({queryKey:eventQueryKey(user.id)});
+            await client.cancelQueries({queryKey:analyticsQueryKey(user.id)});
+            client.removeQueries({queryKey:analyticsQueryKey(user.id)});
             client.setQueryData(["currentUser"], null);
         } catch {
             setLogoutError("Sign-out failed. Please try again.");
@@ -65,11 +69,12 @@ function Dashboard() {
             </header>
             <div className="mx-auto max-w-[1600px] px-5 pb-12 sm:px-8">
                 {logoutError && <p role="alert" className="mt-4 text-sm text-red-700">{logoutError}</p>}
-                <nav aria-label="Workspace" className="mt-6 flex gap-2 border-b border-slate-200">
-                    <button onClick={() => setTab("applications")} aria-current={tab === "applications" ? "page" : undefined} className={`border-b-2 px-4 py-3 text-sm font-semibold ${tab === "applications" ? "border-blue-700 text-blue-700" : "border-transparent text-slate-500"}`}>Applications</button>
-                    <button onClick={() => setTab("gmail")} aria-current={tab === "gmail" ? "page" : undefined} className={`border-b-2 px-4 py-3 text-sm font-semibold ${tab === "gmail" ? "border-blue-700 text-blue-700" : "border-transparent text-slate-500"}`}>Gmail</button>
+                <nav aria-label="Workspace" className="mt-6 flex gap-1 border-b border-slate-200 sm:gap-2">
+                    <button onClick={() => setTab("overview")} aria-current={tab === "overview" ? "page" : undefined} className={`border-b-2 px-3 py-3 text-sm font-semibold sm:px-4 ${tab === "overview" ? "border-blue-700 text-blue-700" : "border-transparent text-slate-500"}`}>Overview</button>
+                    <button onClick={() => setTab("applications")} aria-current={tab === "applications" ? "page" : undefined} className={`border-b-2 px-3 py-3 text-sm font-semibold sm:px-4 ${tab === "applications" ? "border-blue-700 text-blue-700" : "border-transparent text-slate-500"}`}>Applications</button>
+                    <button onClick={() => setTab("gmail")} aria-current={tab === "gmail" ? "page" : undefined} className={`border-b-2 px-3 py-3 text-sm font-semibold sm:px-4 ${tab === "gmail" ? "border-blue-700 text-blue-700" : "border-transparent text-slate-500"}`}>Gmail</button>
                 </nav>
-                {tab === "applications" ? <><ApplicationBoard key={user.id} userId={user.id}/><EventList userId={user.id}/></> : <GmailConnect key={user.id} userId={user.id}/>}
+                {tab === "overview" ? <AnalyticsDashboard key={user.id} userId={user.id} onOpenApplications={() => setTab("applications")}/> : tab === "applications" ? <><ApplicationBoard key={user.id} userId={user.id}/><EventList userId={user.id}/></> : <GmailConnect key={user.id} userId={user.id}/>}
             </div>
         </main>
     );

@@ -4,6 +4,7 @@ import {
     applicationQueryKey, deleteApplication, getApplicationById, updateApplication, updateStatus,
 } from "../api/application";
 import { eventQueryKey } from "../api/extraction";
+import { analyticsQueryKey } from "../api/analytics";
 import { getErrorMessage } from "../api/client";
 import { APPLICATION_STATUSES, STATUS_LABELS, type ApplicationStatus, type CreateApplicationInput } from "../types/application";
 import { ApplicationForm } from "./ApplicationForm";
@@ -20,7 +21,7 @@ export function ApplicationDetails({ id, userId, onClose }: { id: string; userId
     const [editing, setEditing] = useState(false);
     const [confirmDelete, setConfirmDelete] = useState(false);
 
-    const refresh = () => queryClient.invalidateQueries({ queryKey });
+    const refresh = () => Promise.all([queryClient.invalidateQueries({ queryKey }), queryClient.invalidateQueries({ queryKey: analyticsQueryKey(userId) })]);
     const editMutation = useMutation({
         mutationFn: (input: CreateApplicationInput) => {
             const { status: _status, ...details } = input;
@@ -38,6 +39,7 @@ export function ApplicationDetails({ id, userId, onClose }: { id: string; userId
             onClose();
             void queryClient.invalidateQueries({ queryKey });
             void queryClient.invalidateQueries({queryKey:eventQueryKey(userId)});
+            void queryClient.invalidateQueries({queryKey:analyticsQueryKey(userId)});
         },
     });
     const busy = editMutation.isPending || statusMutation.isPending || deleteMutation.isPending;
