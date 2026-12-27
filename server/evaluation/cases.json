@@ -1,0 +1,1177 @@
+[
+  {
+    "id": "case001",
+    "split": "dev",
+    "subject": "Nimbus - Applications open",
+    "body": "Register by Friday.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "Nimbus",
+      "events": []
+    }
+  },
+  {
+    "id": "case002",
+    "split": "dev",
+    "subject": "Placement Drive - Kern Labs",
+    "body": "Interested students may apply through the portal.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "Kern Labs",
+      "events": []
+    }
+  },
+  {
+    "id": "case003",
+    "split": "dev",
+    "subject": "Registration link: Alto",
+    "body": "Please submit the registration form.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "Alto",
+      "events": []
+    }
+  },
+  {
+    "id": "case004",
+    "split": "dev",
+    "subject": "Campus hiring",
+    "body": "Company: Firetree\nApplications are invited. Deadline: 2027-02-03",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "Firetree",
+      "events": [
+        "DEADLINE@2027-02-03"
+      ]
+    }
+  },
+  {
+    "id": "case005",
+    "split": "dev",
+    "subject": "Orchid is hiring",
+    "body": "Final-year CSE students can apply now.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "Orchid",
+      "events": []
+    }
+  },
+  {
+    "id": "case006",
+    "split": "dev",
+    "subject": "On-campus placement drive",
+    "body": "Company name: BrightMint\nRegistration is open.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "BrightMint",
+      "events": []
+    }
+  },
+  {
+    "id": "case007",
+    "split": "dev",
+    "subject": "Invitation from Wavefold",
+    "body": "Wavefold is recruiting graduates for the Jaipur office.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "Wavefold",
+      "events": []
+    }
+  },
+  {
+    "id": "case008",
+    "split": "dev",
+    "subject": "Forgewell - Hiring",
+    "body": "Last date to apply: 4 January 2027",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "Forgewell",
+      "events": [
+        "DEADLINE@2027-01-04"
+      ]
+    }
+  },
+  {
+    "id": "case009",
+    "split": "dev",
+    "subject": "Recruitment Drive by Northpath",
+    "body": "Register here. The test format will be announced later.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "Northpath",
+      "events": []
+    }
+  },
+  {
+    "id": "case010",
+    "split": "dev",
+    "subject": "Internship notice",
+    "body": "Employer: AstraVale\nSubmit your CV to express interest by noon.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "AstraVale",
+      "events": []
+    }
+  },
+  {
+    "id": "case011",
+    "split": "test",
+    "subject": "PinePeak campus hiring drive",
+    "body": "Applications now open for the graduating class.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "PinePeak",
+      "events": []
+    }
+  },
+  {
+    "id": "case012",
+    "split": "test",
+    "subject": "Applications open for DawnByte",
+    "body": "Complete the form. Deadline: 2027-05-12",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "DawnByte",
+      "events": [
+        "DEADLINE@2027-05-12"
+      ]
+    }
+  },
+  {
+    "id": "case013",
+    "split": "test",
+    "subject": "Training and placement notice",
+    "body": "Company: CopperArc\nEligible students are requested to fill the attached form to apply.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "CopperArc",
+      "events": []
+    }
+  },
+  {
+    "id": "case014",
+    "split": "test",
+    "subject": "[Batch 2027] Registration for MistWorks",
+    "body": "Register before 6 pm today.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "MistWorks",
+      "events": []
+    }
+  },
+  {
+    "id": "case015",
+    "split": "test",
+    "subject": "Career opportunity at SnowLark",
+    "body": "SnowLark invites applications for summer trainee positions.",
+    "expected": {
+      "stage": "AVAILABLE",
+      "company": "SnowLark",
+      "events": []
+    }
+  },
+  {
+    "id": "case016",
+    "split": "dev",
+    "subject": "Nimbus - Online Assessment Round 1",
+    "body": "Use the secure browser.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "Nimbus",
+      "events": []
+    }
+  },
+  {
+    "id": "case017",
+    "split": "dev",
+    "subject": "Online test for Kern Labs",
+    "body": "Online test on 2027-02-08",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "Kern Labs",
+      "events": [
+        "ASSESSMENT@2027-02-08"
+      ]
+    }
+  },
+  {
+    "id": "case018",
+    "split": "dev",
+    "subject": "Alto - Coding test",
+    "body": "Your login will arrive separately.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "Alto",
+      "events": []
+    }
+  },
+  {
+    "id": "case019",
+    "split": "dev",
+    "subject": "Firetree - OA link",
+    "body": "Round 2 is compulsory.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "Firetree",
+      "events": []
+    }
+  },
+  {
+    "id": "case020",
+    "split": "dev",
+    "subject": "Written test notice",
+    "body": "Company: Orchid\nReport for your written test tomorrow.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "Orchid",
+      "events": []
+    }
+  },
+  {
+    "id": "case021",
+    "split": "dev",
+    "subject": "Aptitude test",
+    "body": "BrightMint is conducting an aptitude test this evening.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "BrightMint",
+      "events": []
+    }
+  },
+  {
+    "id": "case022",
+    "split": "dev",
+    "subject": "Wavefold - Assessment invitation",
+    "body": "Complete the assessment before Friday.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "Wavefold",
+      "events": []
+    }
+  },
+  {
+    "id": "case023",
+    "split": "dev",
+    "subject": "Forgewell - Test link",
+    "body": "Launch your proctored exam using this link.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "Forgewell",
+      "events": []
+    }
+  },
+  {
+    "id": "case024",
+    "split": "dev",
+    "subject": "OA - Northpath",
+    "body": "Your OA is scheduled on Tuesday.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "Northpath",
+      "events": []
+    }
+  },
+  {
+    "id": "case025",
+    "split": "dev",
+    "subject": "AstraVale - Online test",
+    "body": "Online test on 12 March 2027",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "AstraVale",
+      "events": [
+        "ASSESSMENT@2027-03-12"
+      ]
+    }
+  },
+  {
+    "id": "case026",
+    "split": "test",
+    "subject": "Coding challenge invitation",
+    "body": "Company: PinePeak\nYou are invited to the coding challenge.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "PinePeak",
+      "events": []
+    }
+  },
+  {
+    "id": "case027",
+    "split": "test",
+    "subject": "DawnByte - Assessment Round 2",
+    "body": "The test duration is 60 minutes.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "DawnByte",
+      "events": []
+    }
+  },
+  {
+    "id": "case028",
+    "split": "test",
+    "subject": "Your exam credentials",
+    "body": "Employer: CopperArc\nYour online assessment starts in one hour.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "CopperArc",
+      "events": []
+    }
+  },
+  {
+    "id": "case029",
+    "split": "test",
+    "subject": "MistWorks - OA 1",
+    "body": "Assessment on 2027-05-14",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "MistWorks",
+      "events": [
+        "ASSESSMENT@2027-05-14"
+      ]
+    }
+  },
+  {
+    "id": "case030",
+    "split": "test",
+    "subject": "SnowLark screening",
+    "body": "You have been invited to take the technical test.",
+    "expected": {
+      "stage": "ASSESSMENT",
+      "company": "SnowLark",
+      "events": []
+    }
+  },
+  {
+    "id": "case031",
+    "split": "dev",
+    "subject": "Nimbus - Technical interview",
+    "body": "Report to room 203.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "Nimbus",
+      "events": []
+    }
+  },
+  {
+    "id": "case032",
+    "split": "dev",
+    "subject": "Interview schedule for Kern Labs",
+    "body": "Interview on 2027-02-12",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "Kern Labs",
+      "events": [
+        "INTERVIEW@2027-02-12"
+      ]
+    }
+  },
+  {
+    "id": "case033",
+    "split": "dev",
+    "subject": "Alto - HR interview",
+    "body": "Your slot is at noon.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "Alto",
+      "events": []
+    }
+  },
+  {
+    "id": "case034",
+    "split": "dev",
+    "subject": "Interview invitation",
+    "body": "Company: Firetree\nPlease confirm your attendance.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "Firetree",
+      "events": []
+    }
+  },
+  {
+    "id": "case035",
+    "split": "dev",
+    "subject": "Orchid - Interview Round 2",
+    "body": "Interview on 14 January 2027",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "Orchid",
+      "events": [
+        "INTERVIEW@2027-01-14"
+      ]
+    }
+  },
+  {
+    "id": "case036",
+    "split": "dev",
+    "subject": "BrightMint - Interview slot",
+    "body": "Join ten minutes early.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "BrightMint",
+      "events": []
+    }
+  },
+  {
+    "id": "case037",
+    "split": "dev",
+    "subject": "Invitation from Wavefold",
+    "body": "You are invited to an interview tomorrow.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "Wavefold",
+      "events": []
+    }
+  },
+  {
+    "id": "case038",
+    "split": "dev",
+    "subject": "Forgewell - Interview confirmed",
+    "body": "A video call link follows.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "Forgewell",
+      "events": []
+    }
+  },
+  {
+    "id": "case039",
+    "split": "dev",
+    "subject": "Northpath - Round 3",
+    "body": "Attend the final interview with the hiring manager.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "Northpath",
+      "events": []
+    }
+  },
+  {
+    "id": "case040",
+    "split": "dev",
+    "subject": "Shortlist update",
+    "body": "Company: AstraVale\nYou have been shortlisted for interview.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "AstraVale",
+      "events": []
+    }
+  },
+  {
+    "id": "case041",
+    "split": "test",
+    "subject": "Interview schedule: PinePeak",
+    "body": "Interview on 2027-03-16",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "PinePeak",
+      "events": [
+        "INTERVIEW@2027-03-16"
+      ]
+    }
+  },
+  {
+    "id": "case042",
+    "split": "test",
+    "subject": "DawnByte - Personal interview",
+    "body": "Carry your identity card.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "DawnByte",
+      "events": []
+    }
+  },
+  {
+    "id": "case043",
+    "split": "test",
+    "subject": "Re: CopperArc - Applications open",
+    "body": "Your technical interview is scheduled for Friday.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "CopperArc",
+      "events": []
+    }
+  },
+  {
+    "id": "case044",
+    "split": "test",
+    "subject": "MistWorks - Interview invitation",
+    "body": "Interview on 2027-06-17 at 09:00 UTC",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "MistWorks",
+      "events": [
+        "INTERVIEW@2027-06-17T09:00:00.000Z"
+      ]
+    }
+  },
+  {
+    "id": "case045",
+    "split": "test",
+    "subject": "Meet the hiring panel",
+    "body": "SnowLark would like to schedule an interview with you.",
+    "expected": {
+      "stage": "INTERVIEW",
+      "company": "SnowLark",
+      "events": []
+    }
+  },
+  {
+    "id": "case046",
+    "split": "dev",
+    "subject": "Nimbus - Results",
+    "body": "You have been selected for the position of developer.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "Nimbus",
+      "events": []
+    }
+  },
+  {
+    "id": "case047",
+    "split": "dev",
+    "subject": "Final results: Kern Labs",
+    "body": "You have been hired.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "Kern Labs",
+      "events": []
+    }
+  },
+  {
+    "id": "case048",
+    "split": "dev",
+    "subject": "Alto - Offer letter",
+    "body": "We are pleased to offer you the role of engineer.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "Alto",
+      "events": []
+    }
+  },
+  {
+    "id": "case049",
+    "split": "dev",
+    "subject": "Placement outcome",
+    "body": "Company: Firetree\nCongratulations, you have been selected",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "Firetree",
+      "events": []
+    }
+  },
+  {
+    "id": "case050",
+    "split": "dev",
+    "subject": "Orchid - Result",
+    "body": "You have been finally selected for the job.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "Orchid",
+      "events": []
+    }
+  },
+  {
+    "id": "case051",
+    "split": "dev",
+    "subject": "BrightMint - Result",
+    "body": "You have been selected by BrightMint for full-time employment.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "BrightMint",
+      "events": []
+    }
+  },
+  {
+    "id": "case052",
+    "split": "dev",
+    "subject": "Offer confirmation",
+    "body": "Employer: Wavefold\nYou have accepted our offer.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "Wavefold",
+      "events": []
+    }
+  },
+  {
+    "id": "case053",
+    "split": "dev",
+    "subject": "Forgewell - Results",
+    "body": "We are delighted to extend a full-time offer to you.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "Forgewell",
+      "events": []
+    }
+  },
+  {
+    "id": "case054",
+    "split": "dev",
+    "subject": "Northpath - Results",
+    "body": "You are selected for the internship.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "Northpath",
+      "events": []
+    }
+  },
+  {
+    "id": "case055",
+    "split": "dev",
+    "subject": "AstraVale - Final result",
+    "body": "Your offer has been accepted.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "AstraVale",
+      "events": []
+    }
+  },
+  {
+    "id": "case056",
+    "split": "test",
+    "subject": "PinePeak - Offer letter",
+    "body": "We are pleased to offer you a position in our graduate programme.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "PinePeak",
+      "events": []
+    }
+  },
+  {
+    "id": "case057",
+    "split": "test",
+    "subject": "Selection confirmation",
+    "body": "Company: DawnByte\nYou have been selected for the role of analyst.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "DawnByte",
+      "events": []
+    }
+  },
+  {
+    "id": "case058",
+    "split": "test",
+    "subject": "CopperArc - Results",
+    "body": "Congratulations! Your final selection for employment is confirmed.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "CopperArc",
+      "events": []
+    }
+  },
+  {
+    "id": "case059",
+    "split": "test",
+    "subject": "Final results for MistWorks",
+    "body": "You were selected for the job after the final interview.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "MistWorks",
+      "events": []
+    }
+  },
+  {
+    "id": "case060",
+    "split": "test",
+    "subject": "Welcome aboard",
+    "body": "SnowLark confirms you have been hired as a graduate trainee.",
+    "expected": {
+      "stage": "ACCEPTED",
+      "company": "SnowLark",
+      "events": []
+    }
+  },
+  {
+    "id": "case061",
+    "split": "dev",
+    "subject": "Nimbus - Application update",
+    "body": "You have not been selected for this role.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "Nimbus",
+      "events": []
+    }
+  },
+  {
+    "id": "case062",
+    "split": "dev",
+    "subject": "Kern Labs - Results",
+    "body": "Your application was rejected.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "Kern Labs",
+      "events": []
+    }
+  },
+  {
+    "id": "case063",
+    "split": "dev",
+    "subject": "Alto - Results",
+    "body": "We are not moving forward with your application.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "Alto",
+      "events": []
+    }
+  },
+  {
+    "id": "case064",
+    "split": "dev",
+    "subject": "Recruitment decision",
+    "body": "Company: Firetree\nUnfortunately your application was unsuccessful.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "Firetree",
+      "events": []
+    }
+  },
+  {
+    "id": "case065",
+    "split": "dev",
+    "subject": "Orchid - Results",
+    "body": "You were not shortlisted.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "Orchid",
+      "events": []
+    }
+  },
+  {
+    "id": "case066",
+    "split": "dev",
+    "subject": "BrightMint - Recruitment",
+    "body": "We are unable to proceed with your candidature.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "BrightMint",
+      "events": []
+    }
+  },
+  {
+    "id": "case067",
+    "split": "dev",
+    "subject": "Application update from Wavefold",
+    "body": "We regret to inform you that you were not selected.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "Wavefold",
+      "events": []
+    }
+  },
+  {
+    "id": "case068",
+    "split": "dev",
+    "subject": "Forgewell - Application status",
+    "body": "We have decided to pursue other candidates.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "Forgewell",
+      "events": []
+    }
+  },
+  {
+    "id": "case069",
+    "split": "dev",
+    "subject": "Northpath - Result",
+    "body": "We are not proceeding with your application.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "Northpath",
+      "events": []
+    }
+  },
+  {
+    "id": "case070",
+    "split": "dev",
+    "subject": "Application closure",
+    "body": "Employer: AstraVale\nYour application has been rejected.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "AstraVale",
+      "events": []
+    }
+  },
+  {
+    "id": "case071",
+    "split": "test",
+    "subject": "Final results for PinePeak",
+    "body": "You have not been shortlisted for the next round.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "PinePeak",
+      "events": []
+    }
+  },
+  {
+    "id": "case072",
+    "split": "test",
+    "subject": "DawnByte - Results",
+    "body": "Unfortunately, we cannot move ahead with your candidacy.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "DawnByte",
+      "events": []
+    }
+  },
+  {
+    "id": "case073",
+    "split": "test",
+    "subject": "Recruitment update",
+    "body": "Company: CopperArc\nWe are unable to move forward with your application.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "CopperArc",
+      "events": []
+    }
+  },
+  {
+    "id": "case074",
+    "split": "test",
+    "subject": "MistWorks - Results",
+    "body": "Your application was unsuccessful this time.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "MistWorks",
+      "events": []
+    }
+  },
+  {
+    "id": "case075",
+    "split": "test",
+    "subject": "Your interview outcome",
+    "body": "SnowLark will not be taking your application further.",
+    "expected": {
+      "stage": "REJECTED",
+      "company": "SnowLark",
+      "events": []
+    }
+  },
+  {
+    "id": "case076",
+    "split": "dev",
+    "subject": "Nimbus - Results",
+    "body": "Attached list of selected students. Check your roll number.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "Nimbus",
+      "events": []
+    }
+  },
+  {
+    "id": "case077",
+    "split": "dev",
+    "subject": "Kern Labs - Interview schedule",
+    "body": "Interview cancelled until further notice.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "Kern Labs",
+      "events": []
+    }
+  },
+  {
+    "id": "case078",
+    "split": "dev",
+    "subject": "Alto - Online test",
+    "body": "The online test is postponed.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "Alto",
+      "events": []
+    }
+  },
+  {
+    "id": "case079",
+    "split": "dev",
+    "subject": "Firetree - Hiring",
+    "body": "Applications are closed.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "Firetree",
+      "events": []
+    }
+  },
+  {
+    "id": "case080",
+    "split": "dev",
+    "subject": "Orchid - Hiring",
+    "body": "If selected, you will have a technical interview.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "Orchid",
+      "events": []
+    }
+  },
+  {
+    "id": "case081",
+    "split": "dev",
+    "subject": "BrightMint - Assessment",
+    "body": "The assessment may be rescheduled.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "BrightMint",
+      "events": []
+    }
+  },
+  {
+    "id": "case082",
+    "split": "dev",
+    "subject": "Wavefold - Results",
+    "body": "Please see the attached shortlist.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "Wavefold",
+      "events": []
+    }
+  },
+  {
+    "id": "case083",
+    "split": "dev",
+    "subject": "Forgewell - Interview",
+    "body": "The venue has changed. See attachment.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "Forgewell",
+      "events": []
+    }
+  },
+  {
+    "id": "case084",
+    "split": "dev",
+    "subject": "Northpath - Placement",
+    "body": "The list of candidates is attached.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "Northpath",
+      "events": []
+    }
+  },
+  {
+    "id": "case085",
+    "split": "dev",
+    "subject": "Campus registration",
+    "body": "Applications open today. Company to be announced.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case086",
+    "split": "test",
+    "subject": "PinePeak - Interview schedule",
+    "body": "Tentative schedule only. Wait for a confirmed slot.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "PinePeak",
+      "events": []
+    }
+  },
+  {
+    "id": "case087",
+    "split": "test",
+    "subject": "DawnByte - Results",
+    "body": "Selected candidates should report tomorrow. List attached.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "DawnByte",
+      "events": []
+    }
+  },
+  {
+    "id": "case088",
+    "split": "test",
+    "subject": "CopperArc - Registration",
+    "body": "Registration closed this morning.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "CopperArc",
+      "events": []
+    }
+  },
+  {
+    "id": "case089",
+    "split": "test",
+    "subject": "MistWorks - Assessment",
+    "body": "Do not attend the online test. It has been canceled.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": "MistWorks",
+      "events": []
+    }
+  },
+  {
+    "id": "case090",
+    "split": "test",
+    "subject": "Multiple companies",
+    "body": "Companies: SnowLark and PinePeak. Apply now.",
+    "expected": {
+      "stage": "REVIEW_REQUIRED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case091",
+    "split": "dev",
+    "subject": "Cafeteria menu",
+    "body": "Lunch timings have changed.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case092",
+    "split": "dev",
+    "subject": "Job alert",
+    "body": "Recommended jobs for this week.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case093",
+    "split": "dev",
+    "subject": "Weekend sale",
+    "body": "Buy one and get one free.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case094",
+    "split": "dev",
+    "subject": "Lecture update",
+    "body": "The DBMS lecture is in hall B.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case095",
+    "split": "dev",
+    "subject": "Library reminder",
+    "body": "Please return your books.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case096",
+    "split": "dev",
+    "subject": "Practice test",
+    "body": "Mock interview preparation webinar for everyone.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case097",
+    "split": "dev",
+    "subject": "Scholarship application",
+    "body": "Applications open for the merit scholarship.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case098",
+    "split": "dev",
+    "subject": "Newsletter",
+    "body": "Get tips for coding assessment preparation.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case099",
+    "split": "dev",
+    "subject": "Hostel maintenance",
+    "body": "Water supply resumes tomorrow.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case100",
+    "split": "dev",
+    "subject": "Student club registration",
+    "body": "Register here for the photography walk.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case101",
+    "split": "test",
+    "subject": "Course assessment",
+    "body": "End semester internal assessment marks released.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case102",
+    "split": "test",
+    "subject": "Recommended jobs",
+    "body": "View the latest openings in your city.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case103",
+    "split": "test",
+    "subject": "Sports festival",
+    "body": "Apply now to volunteer at the stadium.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case104",
+    "split": "test",
+    "subject": "Bus timetable",
+    "body": "New route timings attached.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  },
+  {
+    "id": "case105",
+    "split": "test",
+    "subject": "Alumni talk",
+    "body": "Interview preparation tips and sample questions.",
+    "expected": {
+      "stage": "IGNORED",
+      "company": null,
+      "events": []
+    }
+  }
+]

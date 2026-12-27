@@ -1,0 +1,2147 @@
+{
+  "dataset": "synthetic",
+  "model": null,
+  "generatedAt": "2026-12-27T09:53:25.316Z",
+  "metrics": {
+    "rules": {
+      "dev": {
+        "n": 70,
+        "correct": 56,
+        "accuracy": 0.8,
+        "macroF1": 0.8199109627902199,
+        "errors": 0,
+        "missedAsIgnored": 0,
+        "relevance": {
+          "tp": 60,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.9375,
+          "recall": 1,
+          "f1": 0.967741935483871
+        },
+        "filter": {
+          "tp": 46,
+          "fp": 2,
+          "fn": 14,
+          "precision": 0.9583333333333334,
+          "recall": 0.7666666666666667,
+          "f1": 0.8518518518518519
+        },
+        "companyCorrect": 53,
+        "companyTotal": 59,
+        "companyAccuracy": 0.8983050847457628,
+        "falseCompanies": 1,
+        "actionable": 50,
+        "correctAfterFilter": 29,
+        "falseActions": 1,
+        "events": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        "deadlines": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        "meanMs": 1.1248777857142906,
+        "byClass": {
+          "AVAILABLE": {
+            "tp": 9,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.9,
+            "recall": 0.9,
+            "f1": 0.9
+          },
+          "ASSESSMENT": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1,
+            "recall": 0.7,
+            "f1": 0.8235294117647058
+          },
+          "INTERVIEW": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1,
+            "recall": 0.9,
+            "f1": 0.9473684210526315
+          },
+          "ACCEPTED": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1,
+            "recall": 0.7,
+            "f1": 0.8235294117647058
+          },
+          "REJECTED": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1,
+            "recall": 0.8,
+            "f1": 0.8888888888888888
+          },
+          "REVIEW_REQUIRED": {
+            "tp": 10,
+            "fp": 13,
+            "fn": 0,
+            "precision": 0.43478260869565216,
+            "recall": 1,
+            "f1": 0.6060606060606061
+          },
+          "IGNORED": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1,
+            "recall": 0.6,
+            "f1": 0.75
+          }
+        },
+        "matrix": {
+          "AVAILABLE": {
+            "AVAILABLE": 9,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 1,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "ASSESSMENT": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 7,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 3,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "INTERVIEW": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 9,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 1,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "ACCEPTED": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 7,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 3,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "REJECTED": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 8,
+            "REVIEW_REQUIRED": 2,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "REVIEW_REQUIRED": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 10,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "IGNORED": {
+            "AVAILABLE": 1,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 3,
+            "IGNORED": 6,
+            "ERROR": 0
+          }
+        },
+        "issues": [
+          "case004",
+          "case007",
+          "case008",
+          "case010",
+          "case017",
+          "case020",
+          "case021",
+          "case023",
+          "case024",
+          "case025",
+          "case032",
+          "case035",
+          "case037",
+          "case046",
+          "case047",
+          "case048",
+          "case050",
+          "case051",
+          "case052",
+          "case053",
+          "case055",
+          "case062",
+          "case063",
+          "case067",
+          "case068",
+          "case069",
+          "case070",
+          "case076",
+          "case096",
+          "case097",
+          "case098",
+          "case100"
+        ]
+      },
+      "test": {
+        "n": 35,
+        "correct": 23,
+        "accuracy": 0.6571428571428571,
+        "macroF1": 0.696454339311482,
+        "errors": 0,
+        "missedAsIgnored": 0,
+        "relevance": {
+          "tp": 30,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.9090909090909091,
+          "recall": 1,
+          "f1": 0.9523809523809523
+        },
+        "filter": {
+          "tp": 23,
+          "fp": 3,
+          "fn": 7,
+          "precision": 0.8846153846153846,
+          "recall": 0.7666666666666667,
+          "f1": 0.8214285714285714
+        },
+        "companyCorrect": 23,
+        "companyTotal": 29,
+        "companyAccuracy": 0.7931034482758621,
+        "falseCompanies": 0,
+        "actionable": 25,
+        "correctAfterFilter": 13,
+        "falseActions": 0,
+        "events": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        "deadlines": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        "meanMs": 0.47710922857142385,
+        "byClass": {
+          "AVAILABLE": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1,
+            "recall": 0.8,
+            "f1": 0.8888888888888888
+          },
+          "ASSESSMENT": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1,
+            "recall": 0.8,
+            "f1": 0.8888888888888888
+          },
+          "INTERVIEW": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1,
+            "recall": 0.6,
+            "f1": 0.75
+          },
+          "ACCEPTED": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1,
+            "recall": 0.4,
+            "f1": 0.5714285714285714
+          },
+          "REJECTED": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1,
+            "recall": 0.6,
+            "f1": 0.75
+          },
+          "REVIEW_REQUIRED": {
+            "tp": 5,
+            "fp": 12,
+            "fn": 0,
+            "precision": 0.29411764705882354,
+            "recall": 1,
+            "f1": 0.45454545454545453
+          },
+          "IGNORED": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1,
+            "recall": 0.4,
+            "f1": 0.5714285714285714
+          }
+        },
+        "matrix": {
+          "AVAILABLE": {
+            "AVAILABLE": 4,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 1,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "ASSESSMENT": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 4,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 1,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "INTERVIEW": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 3,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 2,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "ACCEPTED": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 2,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 3,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "REJECTED": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 3,
+            "REVIEW_REQUIRED": 2,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "REVIEW_REQUIRED": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 5,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "IGNORED": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 3,
+            "IGNORED": 2,
+            "ERROR": 0
+          }
+        },
+        "issues": [
+          "case012",
+          "case013",
+          "case015",
+          "case029",
+          "case030",
+          "case041",
+          "case042",
+          "case044",
+          "case045",
+          "case056",
+          "case057",
+          "case058",
+          "case060",
+          "case072",
+          "case074",
+          "case075",
+          "case088",
+          "case101",
+          "case103",
+          "case105"
+        ]
+      },
+      "all": {
+        "n": 105,
+        "correct": 79,
+        "accuracy": 0.7523809523809524,
+        "macroF1": 0.7812650035288716,
+        "errors": 0,
+        "missedAsIgnored": 0,
+        "relevance": {
+          "tp": 90,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.9278350515463918,
+          "recall": 1,
+          "f1": 0.9625668449197861
+        },
+        "filter": {
+          "tp": 69,
+          "fp": 5,
+          "fn": 21,
+          "precision": 0.9324324324324325,
+          "recall": 0.7666666666666667,
+          "f1": 0.8414634146341463
+        },
+        "companyCorrect": 76,
+        "companyTotal": 88,
+        "companyAccuracy": 0.8636363636363636,
+        "falseCompanies": 1,
+        "actionable": 75,
+        "correctAfterFilter": 42,
+        "falseActions": 1,
+        "events": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        "deadlines": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        "meanMs": 0.908954933333335,
+        "byClass": {
+          "AVAILABLE": {
+            "tp": 13,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.9285714285714286,
+            "recall": 0.8666666666666667,
+            "f1": 0.896551724137931
+          },
+          "ASSESSMENT": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1,
+            "recall": 0.7333333333333333,
+            "f1": 0.8461538461538461
+          },
+          "INTERVIEW": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1,
+            "recall": 0.8,
+            "f1": 0.8888888888888888
+          },
+          "ACCEPTED": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1,
+            "recall": 0.6,
+            "f1": 0.75
+          },
+          "REJECTED": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1,
+            "recall": 0.7333333333333333,
+            "f1": 0.8461538461538461
+          },
+          "REVIEW_REQUIRED": {
+            "tp": 15,
+            "fp": 25,
+            "fn": 0,
+            "precision": 0.375,
+            "recall": 1,
+            "f1": 0.5454545454545454
+          },
+          "IGNORED": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 7,
+            "precision": 1,
+            "recall": 0.5333333333333333,
+            "f1": 0.6956521739130435
+          }
+        },
+        "matrix": {
+          "AVAILABLE": {
+            "AVAILABLE": 13,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 2,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "ASSESSMENT": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 11,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 4,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "INTERVIEW": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 12,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 3,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "ACCEPTED": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 9,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 6,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "REJECTED": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 11,
+            "REVIEW_REQUIRED": 4,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "REVIEW_REQUIRED": {
+            "AVAILABLE": 0,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 15,
+            "IGNORED": 0,
+            "ERROR": 0
+          },
+          "IGNORED": {
+            "AVAILABLE": 1,
+            "ASSESSMENT": 0,
+            "INTERVIEW": 0,
+            "ACCEPTED": 0,
+            "REJECTED": 0,
+            "REVIEW_REQUIRED": 6,
+            "IGNORED": 8,
+            "ERROR": 0
+          }
+        },
+        "issues": [
+          "case004",
+          "case007",
+          "case008",
+          "case010",
+          "case012",
+          "case013",
+          "case015",
+          "case017",
+          "case020",
+          "case021",
+          "case023",
+          "case024",
+          "case025",
+          "case029",
+          "case030",
+          "case032",
+          "case035",
+          "case037",
+          "case041",
+          "case042",
+          "case044",
+          "case045",
+          "case046",
+          "case047",
+          "case048",
+          "case050",
+          "case051",
+          "case052",
+          "case053",
+          "case055",
+          "case056",
+          "case057",
+          "case058",
+          "case060",
+          "case062",
+          "case063",
+          "case067",
+          "case068",
+          "case069",
+          "case070",
+          "case072",
+          "case074",
+          "case075",
+          "case076",
+          "case088",
+          "case096",
+          "case097",
+          "case098",
+          "case100",
+          "case101",
+          "case103",
+          "case105"
+        ]
+      }
+    }
+  },
+  "results": {
+    "rules": [
+      {
+        "id": "case001",
+        "split": "dev",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "Nimbus",
+          "events": []
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "Nimbus",
+        "events": [],
+        "ms": 17.101319999999987
+      },
+      {
+        "id": "case002",
+        "split": "dev",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "Kern Labs",
+          "events": []
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "Kern Labs",
+        "events": [],
+        "ms": 45.90329299999996
+      },
+      {
+        "id": "case003",
+        "split": "dev",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "Alto",
+          "events": []
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "Alto",
+        "events": [],
+        "ms": 0.10068899999998848
+      },
+      {
+        "id": "case004",
+        "split": "dev",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "Firetree",
+          "events": [
+            "DEADLINE@2027-02-03"
+          ]
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "Firetree",
+        "events": [],
+        "ms": 0.07734500000003663
+      },
+      {
+        "id": "case005",
+        "split": "dev",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "Orchid",
+          "events": []
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "Orchid",
+        "events": [],
+        "ms": 0.06706600000006802
+      },
+      {
+        "id": "case006",
+        "split": "dev",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "BrightMint",
+          "events": []
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "BrightMint",
+        "events": [],
+        "ms": 0.1372679999999491
+      },
+      {
+        "id": "case007",
+        "split": "dev",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "Wavefold",
+          "events": []
+        },
+        "imported": false,
+        "stage": "AVAILABLE",
+        "company": "Wavefold",
+        "events": [],
+        "ms": 0.10660099999995509
+      },
+      {
+        "id": "case008",
+        "split": "dev",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "Forgewell",
+          "events": [
+            "DEADLINE@2027-01-04"
+          ]
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "Forgewell",
+        "events": [],
+        "ms": 0.05206800000007661
+      },
+      {
+        "id": "case009",
+        "split": "dev",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "Northpath",
+          "events": []
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "Northpath",
+        "events": [],
+        "ms": 0.05304999999998472
+      },
+      {
+        "id": "case010",
+        "split": "dev",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "AstraVale",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "AstraVale",
+        "events": [],
+        "ms": 0.11424499999998261
+      },
+      {
+        "id": "case011",
+        "split": "test",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "PinePeak",
+          "events": []
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "PinePeak",
+        "events": [],
+        "ms": 0.16365700000005745
+      },
+      {
+        "id": "case012",
+        "split": "test",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "DawnByte",
+          "events": [
+            "DEADLINE@2027-05-12"
+          ]
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "DawnByte",
+        "events": [],
+        "ms": 0.07341900000005808
+      },
+      {
+        "id": "case013",
+        "split": "test",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "CopperArc",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "CopperArc",
+        "events": [],
+        "ms": 4.975003999999899
+      },
+      {
+        "id": "case014",
+        "split": "test",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "MistWorks",
+          "events": []
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "MistWorks",
+        "events": [],
+        "ms": 2.508642000000009
+      },
+      {
+        "id": "case015",
+        "split": "test",
+        "expected": {
+          "stage": "AVAILABLE",
+          "company": "SnowLark",
+          "events": []
+        },
+        "imported": false,
+        "stage": "AVAILABLE",
+        "company": "SnowLark",
+        "events": [],
+        "ms": 0.05473299999994197
+      },
+      {
+        "id": "case016",
+        "split": "dev",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "Nimbus",
+          "events": []
+        },
+        "imported": true,
+        "stage": "ASSESSMENT",
+        "company": "Nimbus",
+        "events": [],
+        "ms": 0.038994000000002416
+      },
+      {
+        "id": "case017",
+        "split": "dev",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "Kern Labs",
+          "events": [
+            "ASSESSMENT@2027-02-08"
+          ]
+        },
+        "imported": true,
+        "stage": "ASSESSMENT",
+        "company": "Kern Labs",
+        "events": [],
+        "ms": 0.10033900000007634
+      },
+      {
+        "id": "case018",
+        "split": "dev",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "Alto",
+          "events": []
+        },
+        "imported": true,
+        "stage": "ASSESSMENT",
+        "company": "Alto",
+        "events": [],
+        "ms": 1.3856600000000299
+      },
+      {
+        "id": "case019",
+        "split": "dev",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "Firetree",
+          "events": []
+        },
+        "imported": true,
+        "stage": "ASSESSMENT",
+        "company": "Firetree",
+        "events": [],
+        "ms": 0.0614659999999958
+      },
+      {
+        "id": "case020",
+        "split": "dev",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "Orchid",
+          "events": []
+        },
+        "imported": false,
+        "stage": "ASSESSMENT",
+        "company": "Orchid",
+        "events": [],
+        "ms": 0.07265699999993558
+      },
+      {
+        "id": "case021",
+        "split": "dev",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "BrightMint",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.059922000000028675
+      },
+      {
+        "id": "case022",
+        "split": "dev",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "Wavefold",
+          "events": []
+        },
+        "imported": true,
+        "stage": "ASSESSMENT",
+        "company": "Wavefold",
+        "events": [],
+        "ms": 0.0978340000000344
+      },
+      {
+        "id": "case023",
+        "split": "dev",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "Forgewell",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 5.677657999999951
+      },
+      {
+        "id": "case024",
+        "split": "dev",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "Northpath",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Northpath",
+        "events": [],
+        "ms": 0.08049199999993562
+      },
+      {
+        "id": "case025",
+        "split": "dev",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "AstraVale",
+          "events": [
+            "ASSESSMENT@2027-03-12"
+          ]
+        },
+        "imported": true,
+        "stage": "ASSESSMENT",
+        "company": "AstraVale",
+        "events": [],
+        "ms": 0.043131000000016684
+      },
+      {
+        "id": "case026",
+        "split": "test",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "PinePeak",
+          "events": []
+        },
+        "imported": true,
+        "stage": "ASSESSMENT",
+        "company": "PinePeak",
+        "events": [],
+        "ms": 0.05783900000005815
+      },
+      {
+        "id": "case027",
+        "split": "test",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "DawnByte",
+          "events": []
+        },
+        "imported": true,
+        "stage": "ASSESSMENT",
+        "company": "DawnByte",
+        "events": [],
+        "ms": 0.03179899999997815
+      },
+      {
+        "id": "case028",
+        "split": "test",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "CopperArc",
+          "events": []
+        },
+        "imported": true,
+        "stage": "ASSESSMENT",
+        "company": "CopperArc",
+        "events": [],
+        "ms": 0.03656899999998586
+      },
+      {
+        "id": "case029",
+        "split": "test",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "MistWorks",
+          "events": [
+            "ASSESSMENT@2027-05-14"
+          ]
+        },
+        "imported": true,
+        "stage": "ASSESSMENT",
+        "company": "MistWorks",
+        "events": [],
+        "ms": 2.0669530000000123
+      },
+      {
+        "id": "case030",
+        "split": "test",
+        "expected": {
+          "stage": "ASSESSMENT",
+          "company": "SnowLark",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.14948199999992084
+      },
+      {
+        "id": "case031",
+        "split": "dev",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "Nimbus",
+          "events": []
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "Nimbus",
+        "events": [],
+        "ms": 0.04354200000000219
+      },
+      {
+        "id": "case032",
+        "split": "dev",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "Kern Labs",
+          "events": [
+            "INTERVIEW@2027-02-12"
+          ]
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "Kern Labs",
+        "events": [],
+        "ms": 0.030666999999994005
+      },
+      {
+        "id": "case033",
+        "split": "dev",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "Alto",
+          "events": []
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "Alto",
+        "events": [],
+        "ms": 0.027501999999913096
+      },
+      {
+        "id": "case034",
+        "split": "dev",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "Firetree",
+          "events": []
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "Firetree",
+        "events": [],
+        "ms": 0.03419500000006792
+      },
+      {
+        "id": "case035",
+        "split": "dev",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "Orchid",
+          "events": [
+            "INTERVIEW@2027-01-14"
+          ]
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "Orchid",
+        "events": [],
+        "ms": 0.049943999999982225
+      },
+      {
+        "id": "case036",
+        "split": "dev",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "BrightMint",
+          "events": []
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "BrightMint",
+        "events": [],
+        "ms": 0.059201999999913824
+      },
+      {
+        "id": "case037",
+        "split": "dev",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "Wavefold",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.06175599999994574
+      },
+      {
+        "id": "case038",
+        "split": "dev",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "Forgewell",
+          "events": []
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "Forgewell",
+        "events": [],
+        "ms": 0.05831900000009682
+      },
+      {
+        "id": "case039",
+        "split": "dev",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "Northpath",
+          "events": []
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "Northpath",
+        "events": [],
+        "ms": 0.4053230000000667
+      },
+      {
+        "id": "case040",
+        "split": "dev",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "AstraVale",
+          "events": []
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "AstraVale",
+        "events": [],
+        "ms": 1.2646800000001122
+      },
+      {
+        "id": "case041",
+        "split": "test",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "PinePeak",
+          "events": [
+            "INTERVIEW@2027-03-16"
+          ]
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "PinePeak",
+        "events": [],
+        "ms": 0.1937550000000101
+      },
+      {
+        "id": "case042",
+        "split": "test",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "DawnByte",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.020999999999958163
+      },
+      {
+        "id": "case043",
+        "split": "test",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "CopperArc",
+          "events": []
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "CopperArc",
+        "events": [],
+        "ms": 0.08707300000003215
+      },
+      {
+        "id": "case044",
+        "split": "test",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "MistWorks",
+          "events": [
+            "INTERVIEW@2027-06-17T09:00:00.000Z"
+          ]
+        },
+        "imported": true,
+        "stage": "INTERVIEW",
+        "company": "MistWorks",
+        "events": [],
+        "ms": 0.029144999999971333
+      },
+      {
+        "id": "case045",
+        "split": "test",
+        "expected": {
+          "stage": "INTERVIEW",
+          "company": "SnowLark",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.02154999999993379
+      },
+      {
+        "id": "case046",
+        "split": "dev",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "Nimbus",
+          "events": []
+        },
+        "imported": false,
+        "stage": "ACCEPTED",
+        "company": "Nimbus",
+        "events": [],
+        "ms": 0.023223999999913758
+      },
+      {
+        "id": "case047",
+        "split": "dev",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "Kern Labs",
+          "events": []
+        },
+        "imported": false,
+        "stage": "ACCEPTED",
+        "company": "Kern Labs",
+        "events": [],
+        "ms": 0.02018800000007559
+      },
+      {
+        "id": "case048",
+        "split": "dev",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "Alto",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.017142000000035296
+      },
+      {
+        "id": "case049",
+        "split": "dev",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "Firetree",
+          "events": []
+        },
+        "imported": true,
+        "stage": "ACCEPTED",
+        "company": "Firetree",
+        "events": [],
+        "ms": 0.02408500000001368
+      },
+      {
+        "id": "case050",
+        "split": "dev",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "Orchid",
+          "events": []
+        },
+        "imported": false,
+        "stage": "ACCEPTED",
+        "company": "Orchid",
+        "events": [],
+        "ms": 4.002483999999981
+      },
+      {
+        "id": "case051",
+        "split": "dev",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "BrightMint",
+          "events": []
+        },
+        "imported": false,
+        "stage": "ACCEPTED",
+        "company": "BrightMint",
+        "events": [],
+        "ms": 0.06243800000004285
+      },
+      {
+        "id": "case052",
+        "split": "dev",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "Wavefold",
+          "events": []
+        },
+        "imported": false,
+        "stage": "ACCEPTED",
+        "company": "Wavefold",
+        "events": [],
+        "ms": 0.05545500000005177
+      },
+      {
+        "id": "case053",
+        "split": "dev",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "Forgewell",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Forgewell",
+        "events": [],
+        "ms": 0.04259999999999309
+      },
+      {
+        "id": "case054",
+        "split": "dev",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "Northpath",
+          "events": []
+        },
+        "imported": true,
+        "stage": "ACCEPTED",
+        "company": "Northpath",
+        "events": [],
+        "ms": 0.15285800000003746
+      },
+      {
+        "id": "case055",
+        "split": "dev",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "AstraVale",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.025016999999934342
+      },
+      {
+        "id": "case056",
+        "split": "test",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "PinePeak",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.01976799999999912
+      },
+      {
+        "id": "case057",
+        "split": "test",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "DawnByte",
+          "events": []
+        },
+        "imported": false,
+        "stage": "ACCEPTED",
+        "company": "DawnByte",
+        "events": [],
+        "ms": 0.029445000000009713
+      },
+      {
+        "id": "case058",
+        "split": "test",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "CopperArc",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "CopperArc",
+        "events": [],
+        "ms": 0.024475999999935993
+      },
+      {
+        "id": "case059",
+        "split": "test",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "MistWorks",
+          "events": []
+        },
+        "imported": true,
+        "stage": "ACCEPTED",
+        "company": "MistWorks",
+        "events": [],
+        "ms": 0.02445599999998649
+      },
+      {
+        "id": "case060",
+        "split": "test",
+        "expected": {
+          "stage": "ACCEPTED",
+          "company": "SnowLark",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.016812000000072658
+      },
+      {
+        "id": "case061",
+        "split": "dev",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "Nimbus",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REJECTED",
+        "company": "Nimbus",
+        "events": [],
+        "ms": 0.06901999999990949
+      },
+      {
+        "id": "case062",
+        "split": "dev",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "Kern Labs",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REJECTED",
+        "company": "Kern Labs",
+        "events": [],
+        "ms": 0.027762000000052467
+      },
+      {
+        "id": "case063",
+        "split": "dev",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "Alto",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REJECTED",
+        "company": "Alto",
+        "events": [],
+        "ms": 0.02112899999997353
+      },
+      {
+        "id": "case064",
+        "split": "dev",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "Firetree",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REJECTED",
+        "company": "Firetree",
+        "events": [],
+        "ms": 0.024495999999999185
+      },
+      {
+        "id": "case065",
+        "split": "dev",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "Orchid",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REJECTED",
+        "company": "Orchid",
+        "events": [],
+        "ms": 0.018905000000017935
+      },
+      {
+        "id": "case066",
+        "split": "dev",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "BrightMint",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REJECTED",
+        "company": "BrightMint",
+        "events": [],
+        "ms": 0.020659000000023298
+      },
+      {
+        "id": "case067",
+        "split": "dev",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "Wavefold",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.018314000000032138
+      },
+      {
+        "id": "case068",
+        "split": "dev",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "Forgewell",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Forgewell",
+        "events": [],
+        "ms": 0.02056799999991199
+      },
+      {
+        "id": "case069",
+        "split": "dev",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "Northpath",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REJECTED",
+        "company": "Northpath",
+        "events": [],
+        "ms": 0.02312300000005507
+      },
+      {
+        "id": "case070",
+        "split": "dev",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "AstraVale",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REJECTED",
+        "company": "AstraVale",
+        "events": [],
+        "ms": 0.07381899999995767
+      },
+      {
+        "id": "case071",
+        "split": "test",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "PinePeak",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REJECTED",
+        "company": "PinePeak",
+        "events": [],
+        "ms": 0.02569899999991776
+      },
+      {
+        "id": "case072",
+        "split": "test",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "DawnByte",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REVIEW_REQUIRED",
+        "company": "DawnByte",
+        "events": [],
+        "ms": 0.0202279999999746
+      },
+      {
+        "id": "case073",
+        "split": "test",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "CopperArc",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REJECTED",
+        "company": "CopperArc",
+        "events": [],
+        "ms": 5.5742930000000115
+      },
+      {
+        "id": "case074",
+        "split": "test",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "MistWorks",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REJECTED",
+        "company": "MistWorks",
+        "events": [],
+        "ms": 0.14335800000003474
+      },
+      {
+        "id": "case075",
+        "split": "test",
+        "expected": {
+          "stage": "REJECTED",
+          "company": "SnowLark",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.22555399999998826
+      },
+      {
+        "id": "case076",
+        "split": "dev",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "Nimbus",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Nimbus",
+        "events": [],
+        "ms": 0.04327100000000428
+      },
+      {
+        "id": "case077",
+        "split": "dev",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "Kern Labs",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Kern Labs",
+        "events": [],
+        "ms": 0.0257090000000062
+      },
+      {
+        "id": "case078",
+        "split": "dev",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "Alto",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Alto",
+        "events": [],
+        "ms": 0.020307999999999993
+      },
+      {
+        "id": "case079",
+        "split": "dev",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "Firetree",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Firetree",
+        "events": [],
+        "ms": 0.020327999999949498
+      },
+      {
+        "id": "case080",
+        "split": "dev",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "Orchid",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Orchid",
+        "events": [],
+        "ms": 0.24403899999992973
+      },
+      {
+        "id": "case081",
+        "split": "dev",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "BrightMint",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "BrightMint",
+        "events": [],
+        "ms": 0.018485000000055152
+      },
+      {
+        "id": "case082",
+        "split": "dev",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "Wavefold",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Wavefold",
+        "events": [],
+        "ms": 0.015379000000052656
+      },
+      {
+        "id": "case083",
+        "split": "dev",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "Forgewell",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Forgewell",
+        "events": [],
+        "ms": 0.014467000000081498
+      },
+      {
+        "id": "case084",
+        "split": "dev",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "Northpath",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "Northpath",
+        "events": [],
+        "ms": 0.01417700000001787
+      },
+      {
+        "id": "case085",
+        "split": "dev",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": null,
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.014698000000066713
+      },
+      {
+        "id": "case086",
+        "split": "test",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "PinePeak",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "PinePeak",
+        "events": [],
+        "ms": 0.012342999999987114
+      },
+      {
+        "id": "case087",
+        "split": "test",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "DawnByte",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "DawnByte",
+        "events": [],
+        "ms": 0.01666099999999915
+      },
+      {
+        "id": "case088",
+        "split": "test",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "CopperArc",
+          "events": []
+        },
+        "imported": false,
+        "stage": "REVIEW_REQUIRED",
+        "company": "CopperArc",
+        "events": [],
+        "ms": 0.01171199999998862
+      },
+      {
+        "id": "case089",
+        "split": "test",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": "MistWorks",
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": "MistWorks",
+        "events": [],
+        "ms": 0.012793999999985317
+      },
+      {
+        "id": "case090",
+        "split": "test",
+        "expected": {
+          "stage": "REVIEW_REQUIRED",
+          "company": null,
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.011432000000013431
+      },
+      {
+        "id": "case091",
+        "split": "dev",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": false,
+        "stage": "IGNORED",
+        "company": null,
+        "events": [],
+        "ms": 0.012604000000010274
+      },
+      {
+        "id": "case092",
+        "split": "dev",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": false,
+        "stage": "IGNORED",
+        "company": null,
+        "events": [],
+        "ms": 0.017403000000058455
+      },
+      {
+        "id": "case093",
+        "split": "dev",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": false,
+        "stage": "IGNORED",
+        "company": null,
+        "events": [],
+        "ms": 0.01182199999993827
+      },
+      {
+        "id": "case094",
+        "split": "dev",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": false,
+        "stage": "IGNORED",
+        "company": null,
+        "events": [],
+        "ms": 0.06239800000003015
+      },
+      {
+        "id": "case095",
+        "split": "dev",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": false,
+        "stage": "IGNORED",
+        "company": null,
+        "events": [],
+        "ms": 0.016781999999921027
+      },
+      {
+        "id": "case096",
+        "split": "dev",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.010039000000006126
+      },
+      {
+        "id": "case097",
+        "split": "dev",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": true,
+        "stage": "AVAILABLE",
+        "company": "the merit scholarship.",
+        "events": [],
+        "ms": 0.03250100000002476
+      },
+      {
+        "id": "case098",
+        "split": "dev",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": false,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.012604000000010274
+      },
+      {
+        "id": "case099",
+        "split": "dev",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": false,
+        "stage": "IGNORED",
+        "company": null,
+        "events": [],
+        "ms": 0.012684000000035667
+      },
+      {
+        "id": "case100",
+        "split": "dev",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": false,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.012233000000037464
+      },
+      {
+        "id": "case101",
+        "split": "test",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.01417700000001787
+      },
+      {
+        "id": "case102",
+        "split": "test",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": false,
+        "stage": "IGNORED",
+        "company": null,
+        "events": [],
+        "ms": 0.012724000000048363
+      },
+      {
+        "id": "case103",
+        "split": "test",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.010820999999964442
+      },
+      {
+        "id": "case104",
+        "split": "test",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": false,
+        "stage": "IGNORED",
+        "company": null,
+        "events": [],
+        "ms": 0.010800000000017462
+      },
+      {
+        "id": "case105",
+        "split": "test",
+        "expected": {
+          "stage": "IGNORED",
+          "company": null,
+          "events": []
+        },
+        "imported": true,
+        "stage": "REVIEW_REQUIRED",
+        "company": null,
+        "events": [],
+        "ms": 0.010650000000055115
+      }
+    ]
+  }
+}
