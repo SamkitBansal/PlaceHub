@@ -47,18 +47,18 @@ const t0=Date.now()-100000,t1=t0+1000,t2=t1+1000,t3=t2+1000;
 test("Zod rejects missing fields, invented status and unsafe keys",()=>{
  assert.equal(extractionSchema.safeParse({relevant:true}).success,false);
  assert.equal(extractionSchema.safeParse({...output("Acme","Engineer","HIRED","offer"),userId:"other"}).success,false);
- assert.equal(extractionSchema.safeParse(output("Acme","Engineer","APPLIED","application received")).success,true);
+ assert.equal(extractionSchema.safeParse(output("Acme","Engineer","AVAILABLE","application received")).success,true);
 });
-test("matching exact normalized fields never chooses ambiguous roles",()=>{
+test("matching groups distinct roles by company",()=>{
  assert.equal(matchApplication([{company:"ACME",role:"Engineer"}]," acme ","engineer").kind,"match");
- assert.equal(matchApplication([{company:"ACME",role:"Engineer"}],"Acme","Developer").kind,"ambiguous");
+ assert.equal(matchApplication([{company:"ACME",role:"Engineer"}],"Acme","Developer").kind,"match");
  assert.equal(matchApplication([{company:"A",role:"R"},{company:"A",role:"R"}],"A","R").kind,"ambiguous");
 });
 test("chronology prevents backwards, equal-time and terminal transitions",()=>{
- assert.equal(canUpdateStatus("APPLIED","INTERVIEW",new Date(t0),new Date(t1)),true);
- assert.equal(canUpdateStatus("INTERVIEW","APPLIED",new Date(t0),new Date(t1)),false);
- assert.equal(canUpdateStatus("REJECTED","OFFER",new Date(t0),new Date(t1)),false);
- assert.equal(canUpdateStatus("APPLIED","OFFER",new Date(t1),new Date(t1)),false);
+ assert.equal(canUpdateStatus("AVAILABLE","INTERVIEW",new Date(t0),new Date(t1)),true);
+ assert.equal(canUpdateStatus("INTERVIEW","AVAILABLE",new Date(t0),new Date(t1)),false);
+ assert.equal(canUpdateStatus("REJECTED","ACCEPTED",new Date(t0),new Date(t1)),false);
+ assert.equal(canUpdateStatus("AVAILABLE","ACCEPTED",new Date(t1),new Date(t1)),false);
 });
 test("dates require explicit valid year and timezone for times; evidence must be verbatim",()=>{
  assert.equal(parseEventDate("2027-02-30"),null);
@@ -66,7 +66,7 @@ test("dates require explicit valid year and timezone for times; evidence must be
  assert.equal(parseEventDate("10 January 2027 at 10:00 AM"),null);
  assert.equal(parseEventDate("10 January 2027 at 10:00 AM India Standard Time").startsAt.toISOString(),"2027-01-10T04:30:00.000Z");
  assert.equal(parseEventDate("January 10, 2027").dateOnly,true);
- assert.equal(validateStatus(output("Acme","Engineer","SHORTLISTED","not shortlisted"),"not shortlisted"),false);
+ assert.equal(validateStatus(output("Acme","Engineer","INTERVIEW","not shortlisted"),"not shortlisted"),false);
  const evt={type:"INTERVIEW",dateText:"2027-01-10",evidence:"Interview on 2027-01-10"};
  assert.equal(validateEvents(output("A","R","INTERVIEW","Interview on 2027-01-10",[evt]),"other text").rejected,1);
 });
@@ -79,7 +79,7 @@ test("authenticated routes and ownership, no model call on foreign email",async(
 });
 test("local extraction creates application and is idempotent",async()=>{
  email("one","Acme Engineer: application received",t0);
- response=output("Acme","Engineer","APPLIED","application received");
+ response=output("Acme","Engineer","AVAILABLE","application received");
  let r=await req("/emails/one/process","POST");assert.equal(r.status,200);assert.equal((await r.json()).processingStatus,"PROCESSED");
  assert.equal(applications.length,1);assert.equal(applications[0].source,"GMAIL");assert.equal(history.length,1);
  const count=calls;
@@ -96,21 +96,93 @@ test("match existing application, history and event dedup across emails",async()
  assert.equal((await (await req("/events","GET","u2")).json()).length,0);
 });
 test("older email preserves latest status; newer backwards or ambiguous matches need review",async()=>{
- email("old","Acme Engineer: application received",t0);response=output("Acme","Engineer","APPLIED","application received");
+ email("old","Acme Engineer: application received",t0);response=output("Acme","Engineer","AVAILABLE","application received");
  assert.equal((await req("/emails/old/process","POST")).status,200);assert.equal(applications[0].status,"INTERVIEW");
  email("backward","Acme Engineer: application received",t3);
  assert.equal((await (await req("/emails/backward/process","POST")).json()).processingStatus,"REVIEW_REQUIRED");
- email("ambiguous","Acme Developer: application received",t3);response=output("Acme","Developer","APPLIED","application received");
+ email("ambiguous","Acme Developer: application received",t3);response=output("Acme","Developer","AVAILABLE","application received");
  assert.equal((await (await req("/emails/ambiguous/process","POST")).json()).processingStatus,"REVIEW_REQUIRED");assert.equal(applications.length,1);
 });
 test("hallucinated evidence and invalid JSON cannot mutate applications",async()=>{
  email("unsupported","Other Engineer: thanks for your interest",t3);
- response=output("Other","Engineer","OFFER","offer letter");assert.equal((await (await req("/emails/unsupported/process","POST")).json()).processingStatus,"REVIEW_REQUIRED");
+ response=output("Other","Engineer","ACCEPTED","offer letter");assert.equal((await (await req("/emails/unsupported/process","POST")).json()).processingStatus,"REVIEW_REQUIRED");
  email("bad","Other Engineer: application received",t3);response="not json";
  assert.equal((await req("/emails/bad/process","POST")).status,422);assert.equal(emails.find(e=>e.id==="bad").processingStatus,"PENDING");assert.equal(applications.length,1);
 });
 test("batch handles pending email only; disabled local AI rejects processing",async()=>{
- response=output("Other","Engineer","APPLIED","application received");
+ response=output("Other","Engineer","AVAILABLE","application received");
  process.env.AI_ENABLED="false";assert.equal((await req("/emails/bad/process","POST")).status,503);
  process.env.AI_ENABLED="true";const r=await (await req("/process","POST")).json();assert.equal(r.results.length,1);assert.equal(r.remaining,0);assert.equal(applications.length,2);
+});
+
+const missed={relevant:false,company:null,role:null,status:null,statusEvidence:null,events:[]};
+test("campus invitation overrides false negative and links successive rounds to one card",async()=>{
+ response=missed;
+ const messages=[
+ ["Placement Drive - Nimbus","Applications are open. Interested students may apply by Friday.","AVAILABLE"],
+ ["Nimbus - Online Assessment Round 1","Please attend the online test.","ASSESSMENT"],
+ ["Nimbus - Online Assessment Round 2","Please attend the online test.","ASSESSMENT"],
+ ["Nimbus - Online Assessment Round 2","Reminder: online test.","ASSESSMENT"],
+ ["Nimbus - Interview schedule","Interview on Friday","INTERVIEW"],
+ ["Nimbus - Results","You have been selected for the role of Engineer.","ACCEPTED"]
+ ];
+ for(const [i,[subject,body,stage]] of messages.entries()){
+  const mail=email("campus"+i,body,t0+i*1000);mail.subject=subject;
+  const r=await (await req("/emails/"+mail.id+"/process","POST")).json();
+  const cards=applications.filter(a=>a.company==="Nimbus");
+  assert.equal(cards.length,1,JSON.stringify(r));
+  assert.equal(cards[0].status,stage,subject);
+  assert.equal(mail.applicationId,cards[0].id);
+ }
+ const card=applications.find(a=>a.company==="Nimbus");
+ assert.equal(history.filter(h=>h.applicationId===card.id).length,5);
+});
+test("uncertain group outcomes link without changing a personal stage",async()=>{
+ response=missed;
+ const mail=email("list","Attached list of selected students. You have been hired.",t0+7000);
+ mail.subject="Nimbus - final results";
+ const r=await (await req("/emails/list/process","POST")).json();
+ assert.equal(r.processingStatus,"REVIEW_REQUIRED");
+ assert.equal(mail.applicationId,applications.find(a=>a.company==="Nimbus").id);
+});
+test("unrelated messages stay ignored, unconfirmed campus notices go to review",async()=>{
+ response=missed;
+ const mail=email("news","Picnic this weekend",t0);mail.subject="Weekly news";
+ assert.equal((await (await req("/emails/news/process","POST")).json()).processingStatus,"IGNORED");
+ email("unclear","Placement drive: eligible candidates only.",t0);
+ assert.equal((await (await req("/emails/unclear/process","POST")).json()).processingStatus,"REVIEW_REQUIRED");
+});
+test("manual linking requires ownership of both email and card",async t=>{
+ const card=applications.find(a=>a.company==="Nimbus");
+ const own=email("own-link","Other news",t0);
+ t.mock.method(prisma.application,"findMany",async()=>applications);
+ prisma.application.findFirst=async({where})=>applications.find(a=>matches(a,where));
+ prisma.email.updateMany=async({where,data})=>{
+    const m=emails.find(e=>e.id===where.id && e.userId===where.userId && e.processingStatus!==where.processingStatus.not);
+    if(!m)return {count:0};
+    Object.assign(m,data);return {count:1};
+ };
+ const link=(id,user)=>realFetch(base+"/emails/"+id+"/link",{method:"POST",headers:{origin:process.env.CLIENT_URL,cookie:"placehub_session="+issueSession(user),"content-type":"application/json"},body:JSON.stringify({applicationId:card.id})});
+ assert.equal((await link("foreign","u1")).status,404);
+ assert.equal((await link("foreign","u2")).status,404);
+ assert.equal((await link(own.id,"u1")).status,200);
+ assert.equal(own.applicationId,card.id);
+ assert.equal((await link(own.id,"u1")).status,404);
+});
+test("known thread attaches a role-less update without changing stage",async()=>{
+ const card=applications.find(a=>a.company==="Nimbus");
+ emails.find(e=>e.id==="campus0").gmailThreadId="thread-x";
+ const row=email("followup","Venue moved to auditorium",t0+8000);
+ row.gmailThreadId="thread-x";row.subject="Venue change";response=missed;
+ await req("/emails/followup/process","POST");
+ assert.equal(row.applicationId,card.id);
+ assert.equal(card.status,"ACCEPTED");
+});
+test("on-campus placement office subject identifies the employer, not the office",()=>{
+ const {campusFacts}=require("../dist/services/campus.service");
+ const sample={subject:"On Campus Placement Drive | Vertex Labs | Batch 2027",body:"Registration link below. Apply by Friday.",snippet:""};
+ const result=campusFacts(sample,missed,[]);
+ assert.equal(result.company,"Vertex Labs");assert.equal(result.status,"AVAILABLE");
+ const reply=campusFacts({...sample,subject:"Re: Vertex Labs - Applications open",body:"Your technical interview is scheduled."},missed,["Vertex Labs"]);
+ assert.equal(reply.status,"INTERVIEW");
 });

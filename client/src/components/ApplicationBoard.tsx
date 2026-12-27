@@ -10,9 +10,9 @@ import { ApplicationDetails } from "./ApplicationDetails";
 import { Modal } from "./Modal";
 
 const statusColors: Record<ApplicationStatus, string> = {
-    APPLIED: "bg-blue-500", SHORTLISTED: "bg-violet-500", ASSESSMENT: "bg-amber-500",
-    INTERVIEW: "bg-indigo-500", OFFER: "bg-teal-500", ACCEPTED: "bg-green-600",
-    REJECTED: "bg-red-500", WITHDRAWN: "bg-slate-400",
+    AVAILABLE: "bg-blue-500", ASSESSMENT: "bg-amber-500",
+    INTERVIEW: "bg-indigo-500", ACCEPTED: "bg-green-600",
+    REJECTED: "bg-red-500",
 };
 
 const dateFormatter = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "UTC" });
@@ -147,7 +147,7 @@ export function ApplicationBoard({ userId }: { userId: string }) {
                                                         <GripVertical size={16} className="shrink-0 cursor-grab text-slate-400" aria-hidden/>
                                                     </button>
                                                     {application.location && <p className="mt-3 flex items-start gap-1.5 break-words text-xs text-slate-500"><MapPin size={13} className="mt-0.5 shrink-0"/>{application.location}</p>}
-                                                    <p className="mt-2 text-xs text-slate-500">Applied {dateFormatter.format(new Date(application.appliedAt))}</p>
+                                                    <p className="mt-2 text-xs text-slate-500">Tracked {dateFormatter.format(new Date(application.appliedAt))} · {application._count?.emails ?? 0} linked emails</p>
                                                     <select
                                                         aria-label={`Status for ${application.company}, ${application.role}`}
                                                         disabled={statusMutation.isPending}

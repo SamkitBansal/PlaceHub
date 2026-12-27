@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router-dom";
+import { applicationQueryKey } from "../api/application";
 import { Mail, RefreshCw, Unplug } from "lucide-react";
 import { connectGmail, disconnectGmail, getGmailStatus, gmailQueryKey, syncEmails } from "../api/gmail";
 import { getErrorMessage } from "../api/client";
@@ -38,6 +39,7 @@ export function GmailConnect({ userId }: { userId: string }) {
                 setMessage(`Scanned ${r.scanned} candidates · ${r.inserted} new emails · ${r.skipped} already imported.${r.hasMore ? " Continue sync for the next batch." : " Scan complete."}`);
             } else {
                 await disconnectGmail();
+                client.removeQueries({queryKey:applicationQueryKey(userId)});
                 await client.cancelQueries({ queryKey: key });
                 client.removeQueries({ queryKey: [...key, "emails"] });
                 setMessage("Gmail disconnected. Imported emails were removed.");

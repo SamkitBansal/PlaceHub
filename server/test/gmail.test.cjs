@@ -126,3 +126,7 @@ test("disconnect fails safely, then revokes and removes only that user's importe
     mode="normal";assert.equal((await request("/disconnect","DELETE")).status,200);assert.equal(revokeCount,2);
     assert.equal(connections.has("u1"),false);assert.equal(emails.length,1);assert.equal(emails[0].userId,"u2");
 });
+test("campus HTML body qualifies even with an empty snippet",()=>{
+ const parsed=parseEmail({id:"html",internalDate:"10000",payload:{mimeType:"text/html",body:{data:Buffer.from("<p>Company: Nimbus</p><div>Applications open</div>").toString("base64url")}}});
+ assert.match(parsed.body,/Company: Nimbus/);assert.equal(filterEmails(parsed),true);
+});

@@ -68,37 +68,37 @@ test("date cohort includes seven UTC days and uses authenticated owner", () => {
     });
     assert.deepEqual(getCohortFilter("owner", all, now), {userId:"owner"});
 });
-test("milestones count distinct applications, current statuses and skip-aware offers", () => {
+test("milestones count distinct applications, current statuses and skipped stages", () => {
     const rows = [
         application("1","REJECTED",{company:"  Example  Ltd ", history:[
-            {previousStatus:"APPLIED",newStatus:"INTERVIEW"}, {previousStatus:"INTERVIEW",newStatus:"OFFER"},
-            {previousStatus:"OFFER",newStatus:"INTERVIEW"}, {previousStatus:"INTERVIEW",newStatus:"REJECTED"},
+            {previousStatus:"AVAILABLE",newStatus:"INTERVIEW"}, {previousStatus:"INTERVIEW",newStatus:"INTERVIEW"},
+            {previousStatus:"INTERVIEW",newStatus:"INTERVIEW"}, {previousStatus:"INTERVIEW",newStatus:"REJECTED"},
         ]}),
         application("2","ACCEPTED",{company:"example ltd",source:"GMAIL"}),
-        application("3","ASSESSMENT",{company:"Another",history:[{previousStatus:"SHORTLISTED",newStatus:"ASSESSMENT"}]}),
-        application("4","APPLIED",{company:"Another"}),
+        application("3","ASSESSMENT",{company:"Another",history:[{previousStatus:"AVAILABLE",newStatus:"ASSESSMENT"}]}),
+        application("4","AVAILABLE",{company:"Another"}),
     ];
     const result = summarizeApplications(rows, all, now);
-    assert.deepEqual(result.summary,{total:4, active:2, companies:2, interviews:1, offers:2, accepted:1, interviewRate:25, offerRate:50, acceptanceRate:50});
-    assert.deepEqual(result.funnel.map(x=>[x.stage,x.count]), [["TRACKED",4],["SHORTLISTED",1],["ASSESSMENT",1],["INTERVIEW",1],["OFFER",2],["ACCEPTED",1]]);
-    assert.equal(result.statusDistribution.length,8);
+    assert.deepEqual(result.summary,{total:4, active:2, companies:2, interviews:1, rejected:1, accepted:1, interviewRate:25, rejectionRate:25, acceptanceRate:25});
+    assert.deepEqual(result.funnel.map(x=>[x.stage,x.count]), [["TRACKED",4],["AVAILABLE",3],["ASSESSMENT",1],["INTERVIEW",1],["REJECTED",1],["ACCEPTED",1]]);
+    assert.equal(result.statusDistribution.length,5);
     assert.equal(result.statusDistribution.find(x=>x.status==="INTERVIEW").count,0);
     assert.equal(result.statusDistribution.reduce((n,x)=>n+x.count,0),4);
     assert.equal(result.sourceDistribution.find(x=>x.source==="GMAIL").count,1);
-    assert.equal(result.companyStats.find(x=>x.company==="Example Ltd").offers,2);
+    assert.equal(result.companyStats.find(x=>x.company==="Example Ltd").accepted,1);
 });
 test("empty analytics has zero counts and null rather than misleading rates", () => {
     const result = summarizeApplications([],all,now);
     assert.equal(result.summary.total,0);
     assert.equal(result.summary.acceptanceRate,null);
-    assert.equal(result.summary.offerRate,null);
+    assert.equal(result.summary.rejectionRate,null);
     assert.ok(result.funnel.every(x=>x.count===0 && x.rate===null));
     assert.ok(result.trend.points.every(x=>x.total===0));
     assert.deepEqual(result.companyStats,[]);
 });
 test("company table is limited to ten while distinct count includes all", () => {
-    const rows = Array.from({length:12},(_,i)=>application(String(i),"APPLIED",{company:"Company "+i}));
-    rows.push(application("13","OFFER",{company:" COMPANY  11 "}));
+    const rows = Array.from({length:12},(_,i)=>application(String(i),"AVAILABLE",{company:"Company "+i}));
+    rows.push(application("13","INTERVIEW",{company:" COMPANY  11 "}));
     const result = summarizeApplications(rows,all,now);
     assert.equal(result.summary.companies,12);
     assert.equal(result.companyStats.length,10);
@@ -106,10 +106,10 @@ test("company table is limited to ten while distinct count includes all", () => 
 });
 test("daily trend zero fills, separates sources and honors boundary dates", () => {
     const rows = [
-        application("a","APPLIED",{appliedAt:new Date("2027-01-09T00:00:00Z")}),
-        application("b","APPLIED",{appliedAt:new Date("2027-01-15T23:59:59Z"),source:"GMAIL"}),
-        application("c","APPLIED",{appliedAt:new Date("2027-01-08T23:59:59Z")}),
-        application("d","APPLIED",{appliedAt:new Date("2027-01-16T00:00:00Z")}),
+        application("a","AVAILABLE",{appliedAt:new Date("2027-01-09T00:00:00Z")}),
+        application("b","AVAILABLE",{appliedAt:new Date("2027-01-15T23:59:59Z"),source:"GMAIL"}),
+        application("c","AVAILABLE",{appliedAt:new Date("2027-01-08T23:59:59Z")}),
+        application("d","AVAILABLE",{appliedAt:new Date("2027-01-16T00:00:00Z")}),
     ];
     const trend = buildTrend(rows,"7",now);
     assert.equal(trend.points.length,7);
@@ -133,7 +133,7 @@ test("snapshot scopes upcoming active dates and history to selected owner and so
     applications = [
         application("a","INTERVIEW",{source:"GMAIL"}), application("b","REJECTED",{source:"GMAIL"}),
         application("c","INTERVIEW",{userId:"other",source:"GMAIL"}),
-        application("d","APPLIED"), application("e","APPLIED",{source:"GMAIL",appliedAt:new Date("2026-09-01")}),
+        application("d","AVAILABLE"), application("e","AVAILABLE",{source:"GMAIL",appliedAt:new Date("2026-09-01")}),
     ];
     const event = (id,appId,startsAt,dateOnly=false) => ({id, type:"INTERVIEW", application:{id:appId},startsAt:new Date(startsAt),dateOnly});
     events = [
@@ -162,7 +162,7 @@ test("HTTP endpoint rejects missing and invalid session and unsafe query paramet
         assert.equal((await fetch(base+query,{headers})).status,400);
 });
 test("HTTP endpoint separates users and supports filtered and empty results",async () => {
-    applications=[application("own","OFFER",{source:"GMAIL",appliedAt:new Date()}),application("other","INTERVIEW",{userId:"other",company:"Private"}),application("manual","APPLIED")];
+    applications=[application("own","INTERVIEW",{source:"GMAIL",appliedAt:new Date()}),application("other","INTERVIEW",{userId:"other",company:"Private"}),application("manual","AVAILABLE")];
     events=[]; activity=[];
     const get = async (who,query="") => {
         const response=await fetch(base+query,{headers:{cookie:"placehub_session="+issueSession(who)}});

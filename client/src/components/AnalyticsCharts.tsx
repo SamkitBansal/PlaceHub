@@ -3,9 +3,9 @@ import { STATUS_LABELS, type ApplicationStatus } from "../types/application";
 import type { Analytics, TrendPoint } from "../types/analytics";
 
 const colors: Record<ApplicationStatus, string> = {
-    APPLIED: "#3b82f6", SHORTLISTED: "#8b5cf6", ASSESSMENT: "#d97706",
-    INTERVIEW: "#6366f1", OFFER: "#0d9488", ACCEPTED: "#16a34a",
-    REJECTED: "#dc2626", WITHDRAWN: "#94a3b8",
+    AVAILABLE: "#3b82f6", ASSESSMENT: "#d97706",
+    INTERVIEW: "#6366f1", ACCEPTED: "#16a34a",
+    REJECTED: "#dc2626",
 };
 const manualColor = "#2563eb";
 const gmailColor = "#0d9488";
@@ -24,7 +24,7 @@ export function ApplicationTrend({ trend }: { trend: Analytics["trend"] }) {
     return <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
             <div><h2 className="font-semibold text-slate-950">Application activity</h2>
-                <p className="mt-1 text-xs text-slate-500">{trend.unit === "month" ? "Last 12 calendar months" : trend.unit === "week" ? "7-day buckets" : "Daily applications"} · based on applied date (UTC)</p></div>
+                <p className="mt-1 text-xs text-slate-500">{trend.unit === "month" ? "Last 12 calendar months" : trend.unit === "week" ? "7-day buckets" : "Daily applications"} · based on tracking date (UTC)</p></div>
             <span className="text-2xl font-semibold tabular-nums text-slate-950">{count}<span className="ml-1 text-xs font-normal text-slate-500"> in chart</span></span>
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-slate-600">
@@ -79,7 +79,7 @@ export function StatusDistribution({ data }: { data: Analytics["statusDistributi
 }
 
 export function RecruitmentFunnel({ data, summary }: { data: Analytics["funnel"]; summary: Analytics["summary"] }) {
-    const labels: Record<Analytics["funnel"][number]["stage"], string> = { TRACKED: "Applications tracked", SHORTLISTED: "Shortlisted", ASSESSMENT: "Assessment", INTERVIEW: "Interview", OFFER: "Offer received", ACCEPTED: "Accepted" };
+    const labels: Record<Analytics["funnel"][number]["stage"], string> = { TRACKED: "Companies tracked", AVAILABLE: "Available", REJECTED: "Rejected", ASSESSMENT: "Assessment", INTERVIEW: "Interview", ACCEPTED: "Accepted" };
     const styles = ["#334155", "#6366f1", "#8b5cf6", "#2563eb", "#0d9488", "#16a34a"];
     const percent = (value: number | null) => value === null ? "—" : `${value}%`;
     return <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
@@ -92,18 +92,18 @@ export function RecruitmentFunnel({ data, summary }: { data: Analytics["funnel"]
             </div>)}
         </div>
         <div className="mt-5 grid grid-cols-3 gap-2 border-t border-slate-100 pt-4">
-            {[{ label:"Interview rate", value:summary.interviewRate },{ label:"Offer rate", value:summary.offerRate },{ label:"Offer acceptance", value:summary.acceptanceRate }].map(item => <div key={item.label} className="rounded-lg bg-slate-50 p-2 sm:p-3"><p className="text-lg font-semibold tabular-nums text-slate-950">{percent(item.value)}</p><p className="text-[11px] leading-4 text-slate-500">{item.label}</p></div>)}
+            {[{ label:"Interview rate", value:summary.interviewRate },{ label:"Rejection rate", value:summary.rejectionRate },{ label:"Acceptance rate", value:summary.acceptanceRate }].map(item => <div key={item.label} className="rounded-lg bg-slate-50 p-2 sm:p-3"><p className="text-lg font-semibold tabular-nums text-slate-950">{percent(item.value)}</p><p className="text-[11px] leading-4 text-slate-500">{item.label}</p></div>)}
         </div>
-        <p className="mt-2 text-[11px] leading-4 text-slate-500">Interview and offer rates use tracked applications. Acceptance uses offer recipients, including accepted applications.</p>
+        <p className="mt-2 text-[11px] leading-4 text-slate-500">Rates use all tracked companies.</p>
     </section>;
 }
 
 export function CompanyStatistics({ data, companyCount }: { data: Analytics["companyStats"]; companyCount: number }) {
     return <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-3"><div><h2 className="font-semibold text-slate-950">Company activity</h2><p className="mt-1 text-xs text-slate-500">Most applied-to companies</p></div><span className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600">{companyCount} {companyCount === 1 ? "company" : "companies"}</span></div>
+        <div className="flex items-start justify-between gap-3"><div><h2 className="font-semibold text-slate-950">Company activity</h2><p className="mt-1 text-xs text-slate-500">Most tracked companies</p></div><span className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600">{companyCount} {companyCount === 1 ? "company" : "companies"}</span></div>
         {data.length === 0 ? <div className="mt-5 rounded-lg border border-dashed border-slate-200 py-12 text-center text-sm text-slate-500">No company data yet.</div> : <div className="mt-4 overflow-x-auto"><table className="w-full text-left text-sm">
-            <thead><tr className="border-b border-slate-200 text-xs text-slate-500"><th className="pb-2 pr-4 font-medium">Company</th><th className="pb-2 pl-2 text-right font-medium">Tracked</th><th className="pb-2 pl-2 text-right font-medium">Active</th><th className="pb-2 pl-2 text-right font-medium">Offers</th></tr></thead>
-            <tbody>{data.map(company => <tr key={company.company} className="border-b border-slate-100 last:border-0"><th className="max-w-60 break-words py-3 pr-4 text-left text-sm font-medium text-slate-800">{company.company}</th><td className="py-3 pl-2 text-right tabular-nums">{company.total}</td><td className="py-3 pl-2 text-right tabular-nums text-slate-600">{company.active}</td><td className="py-3 pl-2 text-right tabular-nums text-teal-700">{company.offers}</td></tr>)}</tbody>
+            <thead><tr className="border-b border-slate-200 text-xs text-slate-500"><th className="pb-2 pr-4 font-medium">Company</th><th className="pb-2 pl-2 text-right font-medium">Tracked</th><th className="pb-2 pl-2 text-right font-medium">Active</th><th className="pb-2 pl-2 text-right font-medium">Accepted</th></tr></thead>
+            <tbody>{data.map(company => <tr key={company.company} className="border-b border-slate-100 last:border-0"><th className="max-w-60 break-words py-3 pr-4 text-left text-sm font-medium text-slate-800">{company.company}</th><td className="py-3 pl-2 text-right tabular-nums">{company.total}</td><td className="py-3 pl-2 text-right tabular-nums text-slate-600">{company.active}</td><td className="py-3 pl-2 text-right tabular-nums text-teal-700">{company.accepted}</td></tr>)}</tbody>
         </table>{companyCount > data.length && <p className="mt-3 text-xs text-slate-500">Showing the top {data.length} of {companyCount} companies.</p>}</div>}
     </section>;
 }

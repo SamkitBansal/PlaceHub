@@ -126,7 +126,7 @@ async function getGmailResource<T>(url: string, connection: GmailConnection): Pr
 // Each request scans at most 25 candidate messages. Checkpoint the same query
 // until the scan finishes; a new scan starts from the newest messages.
 export async function fetchEmails(connection: GmailConnection) {
-    const query = connection.syncQuery || `after:${Math.floor(Date.now() / 1000) - 90 * 86400} {application interview assessment shortlisted recruitment offer hiring placement candidate "coding challenge" "thank you for applying" "not selected"}`;
+    const query = connection.syncQuery || `after:${Math.floor(Date.now() / 1000) - 90 * 86400} {registration registrations register apply applications internship "campus drive" "online test" "coding test" OA shortlist "selected candidates" "final selection" "test link" application interview assessment shortlisted recruitment offer hiring placement candidate "coding challenge" "thank you for applying" "not selected"}`;
     const params = new URLSearchParams({ q: query, maxResults: "25", includeSpamTrash: "false" });
     if (connection.syncPageToken) params.set("pageToken", connection.syncPageToken);
     const page = await getGmailResource<MessagePage>(baseUrl + "?" + params, connection);

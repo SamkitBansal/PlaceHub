@@ -29,7 +29,7 @@ export function AnalyticsDashboard({ userId, onOpenApplications }: { userId: str
                 <p className="mt-1 text-sm text-slate-500">Track your applications, recruitment milestones and upcoming dates.</p>
             </div>
             <div className="flex flex-wrap items-end gap-2">
-                <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">Applied date
+                <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">Tracked date
                     <select className={controls} value={filters.range} onChange={event => setFilters(p => ({ ...p, range: event.target.value as AnalyticsRange }))}>
                         <option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option>
                     </select>
@@ -49,10 +49,10 @@ export function AnalyticsDashboard({ userId, onOpenApplications }: { userId: str
         {data && <>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
                 {[
-                    { label: "Applications", value: data.summary.total, icon: BriefcaseBusiness, bg:"bg-blue-50", text:"text-blue-700", detail: `${data.summary.companies} distinct companies` },
+                    { label: "Applications", value: data.summary.total, icon: BriefcaseBusiness, bg:"bg-blue-50", text:"text-blue-700", detail: `${data.summary.companies} companies tracked` },
                     { label: "Active", value: data.summary.active, icon: Activity, bg:"bg-indigo-50", text:"text-indigo-700", detail: "Currently in progress" },
                     { label: "Interviews reached", value: data.summary.interviews, icon: UsersRound, bg:"bg-violet-50", text:"text-violet-700", detail: percent(data.summary.interviewRate) },
-                    { label: "Offers reached", value: data.summary.offers, icon: Award, bg:"bg-teal-50", text:"text-teal-700", detail: `${data.summary.accepted} accepted (ever)` },
+                    { label: "Accepted", value: data.summary.accepted, icon: Award, bg:"bg-teal-50", text:"text-teal-700", detail: percent(data.summary.acceptanceRate) },
                     { label: "Upcoming dates", value: data.upcomingCount, icon: CalendarDays, bg:"bg-amber-50", text:"text-amber-700", detail: "Active applications" },
                 ].map(metric => <article key={metric.label} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
                     <div className="flex items-center justify-between gap-2"><p className="text-xs font-semibold text-slate-600 sm:text-sm">{metric.label}</p><span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${metric.bg} ${metric.text}`}><metric.icon size={16}/></span></div>
@@ -103,7 +103,7 @@ export function AnalyticsDashboard({ userId, onOpenApplications }: { userId: str
                         </li>)}</ul>}
                 </section>
             </div>
-            <p className="text-xs text-slate-500">Last refreshed {dateFormatter.format(new Date(data.generatedAt))}. Date filters select applications by applied date; milestones include their recorded history. Gmail-derived applied dates can be estimates.</p>
+            <p className="text-xs text-slate-500">Last refreshed {dateFormatter.format(new Date(data.generatedAt))}. Date filters select applications by tracking date; milestones include their recorded history. Gmail-derived tracking dates can be estimates.</p>
         </>}
         {selectedId && <ApplicationDetails key={selectedId} userId={userId} id={selectedId} onClose={() => setSelectedId(null)}/>}
     </section>;

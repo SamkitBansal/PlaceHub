@@ -1,3 +1,7 @@
+# PlaceHub campus edition
+
+**[Read the upgrade and backup instructions first](CAMPUS.md)**. The five-stage campus board and company-level email matching supersede the earlier phase notes below.
+
 # PlaceHub
 
 PlaceHub is an AI-powered job application tracker that helps manage application statuses, recruitment updates, and placement analytics.

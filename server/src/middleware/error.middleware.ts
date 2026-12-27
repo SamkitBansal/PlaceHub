@@ -14,6 +14,7 @@ export function asyncHandler(fn: (req: Request, res: Response, next: NextFunctio
 
 export function errorHandler(error: unknown, _req: Request, res: Response, next: NextFunction) {
     if (res.headersSent) return next(error);
+    if ((error as {code?:string})?.code==="P2002") return res.status(409).json({message:"Duplicate record. Check existing company cards."});
     if (error instanceof AppError) {
         return res.status(error.status).json({ success: false, message: error.message });
     }

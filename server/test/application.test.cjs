@@ -125,7 +125,7 @@ test("creation validates input and rejects unknown/server-controlled fields", as
 test("create, list and detail record initial status and enforce ownership", async () => {
     const row = await create({ company: "  Example Ltd  ", role: "Engineer", appliedAt: "2026-12-23" });
     assert.equal(row.company, "Example Ltd");
-    assert.equal(row.status, "APPLIED");
+    assert.equal(row.status, "AVAILABLE");
     assert.equal(row.source, "MANUAL");
     assert.equal(row.userId, "owner");
     assert.equal(row.appliedAt, "2026-12-23T00:00:00.000Z");
@@ -136,13 +136,13 @@ test("create, list and detail record initial status and enforce ownership", asyn
     const detail = await (await request("/" + row.id)).json();
     assert.equal(detail.history.length, 1);
     assert.equal(detail.history[0].previousStatus, null);
-    assert.equal(detail.history[0].newStatus, "APPLIED");
+    assert.equal(detail.history[0].newStatus, "AVAILABLE");
     assert.equal((await request("/" + row.id, { user: "other" })).status, 404);
 });
 
 test("edit clears optional fields, rejects status bypass and limits editing to the owner", async () => {
     const row = await create({ company: "Editable", role: "Engineer", location: "Delhi", jobUrl: "https://example.com/job" });
-    for (const body of [{}, { status: "OFFER" }, { userId: "other" }]) {
+    for (const body of [{}, { status: "ASSESSMENT" }, { userId: "other" }]) {
         assert.equal((await request("/" + row.id, { method: "PATCH", body })).status, 400);
     }
     assert.equal((await request("/" + row.id, { user: "other", method: "PATCH", body: { role: "Other" } })).status, 404);
@@ -160,13 +160,13 @@ test("status updates allow skipped stages, record history and ignore duplicate s
     const path = "/" + row.id + "/status";
     assert.equal((await request(path, { method: "PATCH", user: "other", body: { status: "INTERVIEW" } })).status, 404);
     assert.equal((await request(path, { method: "PATCH", body: { status: "INVALID" } })).status, 400);
-    for (const status of ["INTERVIEW", "INTERVIEW", "OFFER", "ACCEPTED"]) {
+    for (const status of ["INTERVIEW", "INTERVIEW", "ASSESSMENT", "ACCEPTED"]) {
         assert.equal((await request(path, { method: "PATCH", body: { status } })).status, 200);
     }
     const detail = await (await request("/" + row.id)).json();
     assert.equal(detail.status, "ACCEPTED");
     assert.deepEqual(detail.history.map(item => [item.previousStatus, item.newStatus]), [
-        ["OFFER", "ACCEPTED"], ["INTERVIEW", "OFFER"], ["APPLIED", "INTERVIEW"], [null, "APPLIED"]
+        ["ASSESSMENT", "ACCEPTED"], ["INTERVIEW", "ASSESSMENT"], ["AVAILABLE", "INTERVIEW"], [null, "AVAILABLE"]
     ]);
 });
 
@@ -174,13 +174,13 @@ test("concurrent status conflicts return 409; history failure rolls back status"
     const row = await create();
     const path = "/" + row.id + "/status";
     const conflict = t.mock.method(prisma.application, "updateMany", async () => ({ count: 0 }));
-    assert.equal((await request(path, { method: "PATCH", body: { status: "OFFER" } })).status, 409);
+    assert.equal((await request(path, { method: "PATCH", body: { status: "ASSESSMENT" } })).status, 409);
     conflict.mock.restore();
     const failedHistory = t.mock.method(prisma.statusHistory, "create", async () => { throw new Error("simulated failure"); });
-    assert.equal((await request(path, { method: "PATCH", body: { status: "OFFER" } })).status, 500);
+    assert.equal((await request(path, { method: "PATCH", body: { status: "ASSESSMENT" } })).status, 500);
     failedHistory.mock.restore();
     const detail = await (await request("/" + row.id)).json();
-    assert.equal(detail.status, "APPLIED");
+    assert.equal(detail.status, "AVAILABLE");
     assert.equal(detail.history.length, 1);
 });
 
@@ -201,4 +201,14 @@ test("malformed JSON returns 400 rather than a generic authentication error", as
         body: "{",
     });
     assert.equal(response.status, 400);
+});
+
+test("explicit repeat creates an additional round without a stage change",async()=>{
+    const row=await create({company:"Test rounds",status:"INTERVIEW"});
+    const result=await request("/"+row.id+"/status",{method:"PATCH",body:{status:"INTERVIEW",repeat:true}});
+    assert.equal(result.status,200);
+    const detail=await (await request("/"+row.id)).json();
+    assert.equal(detail.history.length,2);
+    assert.equal(detail.history[0].previousStatus,"INTERVIEW");
+    assert.equal(detail.history[0].newStatus,"INTERVIEW");
 });

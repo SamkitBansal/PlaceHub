@@ -6,5 +6,6 @@ router.use(requireAuth);
 router.get("/status",controller.getAIStatus);
 router.post("/process",requireTrustedOrigin,controller.processEmails);
 router.post("/emails/:id/process",requireTrustedOrigin,controller.processEmail);
+router.post("/emails/:id/link",requireTrustedOrigin,controller.linkEmail);
 router.get("/events",controller.getEvents);
 export default router;

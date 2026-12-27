@@ -131,7 +131,7 @@ export const updateStatus = async (
       await applicationService.updateStatus(
         req.userId!,
         String(req.params.id),
-        result.data.status
+        result.data.status, result.data.repeat
       );
 
     if (!application) {

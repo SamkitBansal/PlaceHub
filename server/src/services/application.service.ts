@@ -9,9 +9,9 @@ import {
 
 export const createApplication = async (
   userId: string,
-  data: CreateApplicationInput
+  data: CreateApplicationInput,
 ) => {
-  const status = data.status ?? "APPLIED";
+  const status = data.status ?? "AVAILABLE";
 
   return prisma.application.create({
     data: {
@@ -29,27 +29,35 @@ export const createApplication = async (
   });
 };
 
-export const getApplications = async (
-  userId: string
-) => {
+export const getApplications = async (userId: string) => {
   return prisma.application.findMany({
     where: { userId },
+    include: { _count: { select: { emails: { where: { userId } } } } },
     orderBy: {
       appliedAt: "desc",
     },
   });
 };
 
-export const getApplicationById = async (
-  userId: string,
-  id: string
-) => {
+export const getApplicationById = async (userId: string, id: string) => {
   return prisma.application.findFirst({
     where: {
       id,
       userId,
     },
     include: {
+      emails: {
+        where: { userId },
+        orderBy: { receivedAt: "desc" },
+        select: {
+          id: true,
+          sender: true,
+          subject: true,
+          body: true,
+          snippet: true,
+          receivedAt: true,
+        },
+      },
       events: { orderBy: { startsAt: "asc" } },
       history: {
         orderBy: {
@@ -63,7 +71,7 @@ export const getApplicationById = async (
 export const updateApplication = async (
   userId: string,
   id: string,
-  data: UpdateApplicationInput
+  data: UpdateApplicationInput,
 ) => {
   const result = await prisma.application.updateMany({
     where: { id, userId },
@@ -78,7 +86,8 @@ export const updateApplication = async (
 export const updateStatus = async (
   userId: string,
   id: string,
-  status: ApplicationStatus
+  status: ApplicationStatus,
+  repeat = false,
 ) => {
   return prisma.$transaction(async (tx) => {
     const application = await tx.application.findFirst({
@@ -87,7 +96,9 @@ export const updateStatus = async (
 
     if (!application) return null;
 
-    if (application.status === status) {
+    if (repeat && application.status !== status)
+      throw new AppError(409, "Stage changed. Refresh and retry.");
+    if (application.status === status && !repeat) {
       return application;
     }
 
@@ -107,6 +118,7 @@ export const updateStatus = async (
     await tx.statusHistory.create({
       data: {
         applicationId: id,
+        label: repeat ? "Additional round" : null,
         previousStatus: application.status,
         newStatus: status,
       },
@@ -118,10 +130,7 @@ export const updateStatus = async (
   });
 };
 
-export const deleteApplication = async (
-  userId: string,
-  id: string
-) => {
+export const deleteApplication = async (userId: string, id: string) => {
   const result = await prisma.application.deleteMany({
     where: { id, userId },
   });

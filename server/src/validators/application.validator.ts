@@ -13,7 +13,7 @@ const appliedAtSchema = z.union([z.iso.date(), z.iso.datetime({ offset: true })]
 
 export const createApplicationSchema = z.strictObject({
   company: z.string().trim().min(1).max(200),
-  role: z.string().trim().min(1).max(200),
+  role: z.string().trim().min(1).max(200).default("Campus recruitment"),
   location: optionalText(200),
   jobUrl: jobUrlSchema,
   notes: optionalText(10000),
@@ -22,10 +22,10 @@ export const createApplicationSchema = z.strictObject({
 });
 
 export const updateApplicationSchema = createApplicationSchema
-  .omit({ status: true }).partial()
+  .omit({ status: true }).extend({role:z.string().trim().min(1).max(200)}).partial()
   .refine(data => Object.keys(data).length > 0, "Provide at least one field to update");
 
-export const updateStatusSchema = z.strictObject({ status: statusSchema });
+export const updateStatusSchema = z.strictObject({ status: statusSchema, repeat:z.boolean().optional() });
 
 export type CreateApplicationInput = z.infer<typeof createApplicationSchema>;
 export type UpdateApplicationInput = z.infer<typeof updateApplicationSchema>;

@@ -24,8 +24,8 @@ export async function updateApplication(id: string, input: UpdateApplicationInpu
     return data;
 }
 
-export async function updateStatus(id: string, status: ApplicationStatus): Promise<Application> {
-    const { data } = await api.patch<Application>(`/applications/${id}/status`, { status });
+export async function updateStatus(id: string, status: ApplicationStatus, repeat=false): Promise<Application> {
+    const { data } = await api.patch<Application>(`/applications/${id}/status`, { status, repeat });
     return data;
 }
 

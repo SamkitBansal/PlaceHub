@@ -23,21 +23,21 @@ export function ApplicationForm({ application, onSave, onCancel, busy }: {
     const [location, setLocation] = useState(application?.location ?? "");
     const [jobUrl, setJobUrl] = useState(application?.jobUrl ?? "");
     const [notes, setNotes] = useState(application?.notes ?? "");
-    const [appliedAt, setAppliedAt] = useState(application?.appliedAt.slice(0, 10) ?? today());
-    const [status, setStatus] = useState<ApplicationStatus>(application?.status ?? "APPLIED");
+    const [appliedAt, setTrackedAt] = useState(application?.appliedAt.slice(0, 10) ?? today());
+    const [status, setStatus] = useState<ApplicationStatus>(application?.status ?? "AVAILABLE");
     const [error, setError] = useState("");
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         setError("");
-        if (!company.trim() || !role.trim()) {
-            setError("Company and role are required.");
+        if (!company.trim()) {
+            setError("Company is required.");
             return;
         }
         try {
             await onSave({
                 company: company.trim(),
-                role: role.trim(),
+                role: role.trim() || "Campus recruitment",
                 location: location.trim() || null,
                 jobUrl: jobUrl.trim() || null,
                 notes: notes.trim() || null,
@@ -56,8 +56,8 @@ export function ApplicationForm({ application, onSave, onCancel, busy }: {
                     <input required maxLength={200} value={company} onChange={event => setCompany(event.target.value)}
                         placeholder="e.g. Microsoft" className={fieldClass}/>
                 </label>
-                <label className="block text-sm font-medium">Role <span className="text-red-600">*</span>
-                    <input required maxLength={200} value={role} onChange={event => setRole(event.target.value)}
+                <label className="block text-sm font-medium">Role (optional)
+                    <input maxLength={200} value={role} onChange={event => setRole(event.target.value)}
                         placeholder="e.g. Software Engineer Intern" className={fieldClass}/>
                 </label>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -65,8 +65,8 @@ export function ApplicationForm({ application, onSave, onCancel, busy }: {
                         <input maxLength={200} value={location} onChange={event => setLocation(event.target.value)}
                             placeholder="e.g. Bengaluru" className={fieldClass}/>
                     </label>
-                    <label className="block text-sm font-medium">Applied on
-                        <input type="date" required value={appliedAt} onChange={event => setAppliedAt(event.target.value)} className={fieldClass}/>
+                    <label className="block text-sm font-medium">Tracked on
+                        <input type="date" required value={appliedAt} onChange={event => setTrackedAt(event.target.value)} className={fieldClass}/>
                     </label>
                 </div>
                 {!application && (

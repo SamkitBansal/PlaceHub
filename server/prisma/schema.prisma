@@ -8,14 +8,11 @@ datasource db {
 }
 
 enum ApplicationStatus {
-  APPLIED
-  SHORTLISTED
+  AVAILABLE
   ASSESSMENT
   INTERVIEW
-  OFFER
   ACCEPTED
   REJECTED
-  WITHDRAWN
 }
 
 enum ApplicationSource {
@@ -44,7 +41,7 @@ model Application {
 
   company String
   role    String
-  status  ApplicationStatus @default(APPLIED)
+  status  ApplicationStatus @default(AVAILABLE)
   source  ApplicationSource @default(MANUAL)
 
   location String?
@@ -64,6 +61,7 @@ model Application {
 }
 
 model StatusHistory {
+  label String?
   id            String      @id @default(uuid())
   applicationId String
   application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
@@ -110,6 +108,7 @@ model Email {
   application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
   events Event[]
 
+  @@index([applicationId, receivedAt])
   @@index([userId, processingStatus, receivedAt])
   @@unique([userId, gmailMessageId])
   @@index([userId, receivedAt, id])
